@@ -1,0 +1,44 @@
+# Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Local/private runtime data
+passport_photos/
+reports/
+face_database.db
+detected_objects.db
+*.db
+*.sqlite
+*.sqlite3
+*.log
+eye_tracking.log
+
+# Model weights (download with scripts/download_models.py)
+yolov4-tiny.weights
+yolov3-tiny.weights
+*.weights
+
+# Generated screenshots/captures
+static/avatar3d/screenshots/
+frames.npy
+webcam_like.jpg
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Accidental local notes/files
+HANDOFF.md
+query

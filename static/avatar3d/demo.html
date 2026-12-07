@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Invigilator — 3D Avatar Study</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <main class="demo">
+    <header class="demo-header">
+      <div>
+        <p class="eyebrow">ProctorShield · component preview</p>
+        <h1>Virtual invigilator</h1>
+      </div>
+      <p class="demo-lede">A lightweight procedural character with three calm, readable expression states.</p>
+    </header>
+
+    <section class="demo-grid">
+      <div class="stage-wrap">
+        <div id="avatar-container" class="stage" role="img"
+             aria-label="3D virtual invigilator character">
+          <div class="mood-glow" aria-hidden="true"></div>
+        </div>
+        <p class="stage-caption">Drag-free, fixed camera · transparent canvas</p>
+      </div>
+
+      <aside class="controls" aria-label="Expression controls">
+        <div class="status" data-state="neutral" id="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <p class="status-kicker">Current expression</p>
+            <p class="status-name" id="expression-name" aria-live="polite">Neutral</p>
+          </div>
+        </div>
+
+        <p class="status-copy" id="expression-copy">Relaxed, friendly and attentive.</p>
+
+        <div class="buttons">
+          <button class="state-button" type="button" data-expression="neutral" aria-pressed="true">
+            <span class="swatch swatch-neutral" aria-hidden="true"></span>
+            <span class="state-label">Neutral</span>
+            <span class="state-hint">Calm and attentive</span>
+          </button>
+          <button class="state-button" type="button" data-expression="concerned" aria-pressed="false">
+            <span class="swatch swatch-concerned" aria-hidden="true"></span>
+            <span class="state-label">Concerned</span>
+            <span class="state-hint">Needs attention</span>
+          </button>
+          <button class="state-button" type="button" data-expression="angry" aria-pressed="false">
+            <span class="swatch swatch-angry" aria-hidden="true"></span>
+            <span class="state-label">Angry</span>
+            <span class="state-hint">Serious warning</span>
+          </button>
+        </div>
+
+        <button class="cycle-button" id="cycle" type="button" aria-pressed="false">
+          Cycle all states
+        </button>
+
+        <dl class="stats" id="stats">
+          <div><dt>Measured</dt><dd id="stat-fps">—</dd></div>
+          <div><dt>Triangles</dt><dd id="stat-triangles">—</dd></div>
+          <div><dt>Draw calls</dt><dd id="stat-calls">—</dd></div>
+        </dl>
+
+        <p class="hint">Use the buttons, or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>.</p>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

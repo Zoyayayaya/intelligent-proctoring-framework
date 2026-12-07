@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avatar embed example</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1d2733;
+      background: #eef2f7;
+      display: grid;
+      place-items: center;
+    }
+    .exam {
+      width: min(720px, 100%);
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 18px;
+      padding: 18px;
+      border: 1px solid #d5dde7;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 18px 50px rgba(28, 45, 68, 0.12);
+    }
+    .paper {
+      min-height: 360px;
+      padding: 26px;
+      border-radius: 12px;
+      background: repeating-linear-gradient(#fff, #fff 27px, #e8edf4 28px);
+      color: #5b6b7e;
+      font-size: 13px;
+      line-height: 28px;
+    }
+    .paper h2 { margin: 0 0 10px; color: #1d2733; font-size: 18px; }
+    .widget {
+      align-self: start;
+      padding: 10px;
+      border: 1px solid #d5dde7;
+      border-radius: 14px;
+      background: #f7f9fc;
+    }
+    #avatar-container { width: 100%; height: 300px; }
+    .widget p { margin: 8px 2px 0; font-size: 11px; color: #748196; }
+    @media (max-width: 680px) {
+      .exam { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="exam">
+    <section class="paper">
+      <h2>Examination paper</h2>
+      This page is intentionally unrelated to the avatar demo. The floating widget
+      is created by importing the component module and calling
+      <code>createAvatar()</code>.
+    </section>
+
+    <aside class="widget">
+      <div id="avatar-container" role="img" aria-label="Virtual invigilator"></div>
+      <p id="state">Neutral</p>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { createAvatar } from './index.js';
+
+    const avatar = createAvatar({
+      container: document.getElementById('avatar-container'),
+      initialExpression: 'neutral',
+      fps: 30,
+      transparent: true,
+    });
+
+    // A host page would call setExpression() when its backend sends a state.
+    const states = ['neutral', 'concerned', 'angry'];
+    let index = 0;
+    window.setInterval(() => {
+      index = (index + 1) % states.length;
+      avatar.setExpression(states[index]);
+      document.getElementById('state').textContent =
+        states[index][0].toUpperCase() + states[index].slice(1);
+    }, 2200);
+
+    window.__embedAvatar = avatar;
+  </script>
+</body>
+</html>
