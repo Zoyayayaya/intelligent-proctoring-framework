@@ -8,6 +8,9 @@ This repository is a **private code-review and development handoff**. It is not
 an open-source release. Runtime data (student photos, databases, reports and
 logs) is intentionally excluded.
 
+For current status, open issues and the next steps, start with
+[`docs/handoff.md`](docs/handoff.md).
+
 ---
 
 ## What is in the project
@@ -140,7 +143,7 @@ templates/              dashboard, registration, alternate registration
 static/                 dashboard JS/CSS and the 3D avatar component
 tests/                  avatar, gaze and head-metric regression tests
 benchmarks/             component and pipeline benchmarks
-docs/                   architecture and optimization notes
+docs/                   handoff status, architecture and optimization notes
 scripts/                model download and MongoDB setup check
 ```
 
