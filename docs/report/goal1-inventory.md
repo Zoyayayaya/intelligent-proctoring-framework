@@ -10,7 +10,7 @@
 ## 1. Repository inventory
 
 The repository has **108 tracked files**. The application itself is ten Python
-modules (4,849 lines), three Jinja templates, four JavaScript files and the
+modules (5,123 lines), three Jinja templates, four JavaScript files and the
 vendored Three.js component. The rest is tests, benchmarks, documentation,
 deployment files and local agent-skill material.
 

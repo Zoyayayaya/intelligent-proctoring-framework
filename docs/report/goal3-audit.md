@@ -65,8 +65,9 @@ The averaged score over the last \(n=10\) attempts is
 and a successful verification requires \(\bar{c}\ge 0.5\) and five consecutive
 successes. The successful branch returns \(\bar{c}\times100\), while incomplete
 branches return \(c\) on a 0–1 scale. This mixed-scale return is a known defect:
-`app.py` compares `confidence >= 0.85` and `>= 0.70`, so a 0–100 value such as 90
-passes immediately.
+`app.py` later compares `confidence < 60` and `max_confidence >= 70`, so a
+0–100 value such as 90 passes immediately while a 0–1 value such as 0.9 fails
+the 70-point fallback.
 
 ### 2.3 Thresholds and conditions
 
@@ -89,7 +90,7 @@ passes immediately.
   study exists.
 - Single encoding per check is noisier than a multi-crop average.
 - HOG at upsample 0 can miss small or distant faces.
-- Mixed 0–1 / 0–100 confidence scales make the app’s 0.85/0.70 checks unreliable.
+- Mixed 0–1 / 0–100 confidence scales make the app’s 60/70 checks unreliable.
 - No liveness or presentation-attack detection: a printed photo or replay can be
   enrolled or verified.
 - Post-verification monitoring is disabled by default.
@@ -697,7 +698,7 @@ share the angry face but keep distinct labels and messages.
 | Detector confidence not propagated | Weight 15/10/45 is independent of certainty | `scoring.py` uses `confidence=1.0` |
 | Gaze neutral-zone misclassification | False attention events | `docs/handoff.md` live measurement |
 | Head left/right sign ambiguity | Direction labels may be inverted | `head_detector.py` lines 303–308, 330–335 |
-| Face confidence mixed scales | App thresholds 0.85/0.70 are unreliable | `docs/optimization-report.md` |
+| Face confidence mixed scales | App thresholds 60/70 are unreliable | `faceverifier.py`, `app.py` |
 | No persistent event log | Cannot reconstruct a session or audit scoring | only in-memory `history` and CSV exports |
 | No avatar latency metric | Cannot substantiate feedback-latency claims | no timestamps in avatar snapshot |
 | No scoring unit tests | Regressions in weights/caps are undetected | `tests/` has avatar, gaze, head only |
