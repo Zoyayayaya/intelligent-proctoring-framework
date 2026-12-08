@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Visual design sample — Intelligent Proctoring Detection Framework</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Liberation Serif", "Times New Roman", serif;
+    color: #1B1F24;
+    background: #fff;
+    font-size: 12pt;
+    line-height: 1.72;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    padding: 25.4mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #fff;
+  }
+  .page:last-child { page-break-after: auto; }
+  .running {
+    position: absolute; top: 12mm; left: 25.4mm; right: 25.4mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-family: "Times New Roman", serif; font-size: 8.5pt;
+    letter-spacing: .08em; text-transform: uppercase; color: #5A6B7B;
+    border-bottom: .5pt solid #C9D3DD; padding-bottom: 2mm;
+  }
+  .footer {
+    position: absolute; bottom: 10mm; left: 25.4mm; right: 25.4mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8pt; color: #7A8896;
+  }
+  .footer .num {
+    font-family: "Times New Roman", serif; font-size: 10pt; color: #1B1F24;
+    position: absolute; left: 50%; transform: translateX(-50%);
+  }
+  .chapter-label {
+    font-family: "Times New Roman", serif; font-size: 11pt; font-weight: 700;
+    letter-spacing: .18em; color: #1F6F78; text-align: center; margin-top: 2mm;
+  }
+  h1 {
+    font-family: "Times New Roman", serif; font-size: 18pt; font-weight: 700;
+    text-align: center; color: #17324D; margin: 2mm 0 8mm; line-height: 1.25;
+  }
+  h2 {
+    font-family: "Times New Roman", serif; font-size: 16pt; font-weight: 700;
+    color: #17324D; margin: 7mm 0 3mm; line-height: 1.25;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-family: "Times New Roman", serif; font-size: 14pt; font-weight: 700;
+    color: #17324D; margin: 5mm 0 2mm; page-break-after: avoid;
+  }
+  p { margin: 0 0 4mm; text-align: justify; text-justify: inter-word; }
+  .lead { text-indent: 0; }
+  p + p { text-indent: 12.7mm; }
+  .eq {
+    display: flex; align-items: center; justify-content: center;
+    margin: 5mm 0 6mm; position: relative;
+    font-family: "Cambria Math", "Times New Roman", serif; font-size: 12.5pt;
+  }
+  .eq .body { text-align: center; }
+  .eq .no { position: absolute; right: 0; font-size: 11pt; }
+  .frac { display: inline-block; vertical-align: middle; text-align: center; }
+  .frac .top { display: block; border-bottom: .6pt solid #1B1F24; padding: 0 2px; }
+  .frac .bot { display: block; padding: 0 2px; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 2mm 0 3mm;
+    font-family: "Liberation Serif", "Times New Roman", serif; font-size: 10pt;
+    line-height: 1.25;
+  }
+  caption {
+    caption-side: top; text-align: center; font-style: italic;
+    font-size: 10pt; color: #1B1F24; padding-bottom: 2mm;
+  }
+  th {
+    background: #E8EEF3; color: #17324D; font-weight: 700;
+    border-top: 1pt solid #17324D; border-bottom: .6pt solid #17324D;
+    padding: 2.2mm 2mm; text-align: left;
+  }
+  td { border-bottom: .4pt solid #C9D3DD; padding: 2mm; vertical-align: top; }
+  tr:last-child td { border-bottom: 1pt solid #17324D; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  figure { margin: 5mm 0 6mm; text-align: center; page-break-inside: avoid; }
+  figcaption {
+    font-size: 10pt; font-style: italic; text-align: center;
+    margin-top: 2.5mm; color: #1B1F24;
+  }
+  .source { font-size: 8.5pt; color: #5A6B7B; font-style: normal; }
+  .callout {
+    background: #EAF4F3; border-left: 4pt solid #1F6F78;
+    padding: 3.5mm 4mm; margin: 5mm 0; font-size: 10.5pt; line-height: 1.5;
+  }
+  .callout strong { color: #17324D; }
+  .diagram {
+    border: .6pt solid #C9D3DD; background: #FBFCFD;
+    padding: 5mm; margin: 0 auto; width: 100%;
+  }
+  .flow { display: flex; align-items: center; justify-content: space-between; gap: 2mm; }
+  .node {
+    flex: 1; border: .8pt solid #1F6F78; border-radius: 1.2mm;
+    background: #EAF4F3; padding: 3mm 2mm; text-align: center;
+    font-family: "Times New Roman", serif; font-size: 8.5pt; line-height: 1.3;
+  }
+  .node b { display: block; font-size: 9pt; color: #17324D; }
+  .arrow { color: #1F6F78; font-size: 14pt; line-height: 1; }
+  .state {
+    flex: 1; border-radius: 1.5mm; padding: 3mm 2mm; text-align: center;
+    font-size: 8.5pt; line-height: 1.3; border: .8pt solid #C9D3DD;
+  }
+  .state b { display: block; font-size: 9.5pt; }
+  .s-neutral { background: #EAF4EF; border-color: #2F6B4F; }
+  .s-alert { background: #FBF3E3; border-color: #B7791F; }
+  .s-warning { background: #F8E8EA; border-color: #B23A48; }
+  .s-critical { background: #F4DDE0; border-color: #B23A48; }
+  .s-muted { background: #EEF1F4; border-color: #5A6B7B; }
+  .small { font-size: 9pt; color: #5A6B7B; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .shot {
+    background: #121418; border: .6pt solid #353C48; border-radius: 2mm;
+    padding: 4mm; color: #ADB5BD;
+  }
+  .shot-top { display: flex; gap: 2mm; margin-bottom: 4mm; }
+  .dot { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #4A5568; }
+  .shot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3mm; }
+  .shot-video { height: 45mm; background: #1E2229; border: .6pt dashed #4A5568; display: flex; align-items: center; justify-content: center; font-size: 8pt; }
+  .shot-card { height: 20mm; background: #252A33; border: .6pt solid #353C48; border-radius: 1mm; margin-bottom: 3mm; display: flex; align-items: center; justify-content: center; font-size: 7.5pt; }
+  .placeholder-tag { color: #B7791F; font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; }
+  .lof th, .lof td { font-size: 10pt; }
+  .lof td:first-child { width: 16mm; }
+  .lof td:last-child { width: 18mm; text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <div class="running">
+    <span>Intelligent Proctoring Detection Framework</span>
+    <span>Chapter 6 · Scoring and Avatar</span>
+  </div>
+
+  <div class="chapter-label">CHAPTER 6</div>
+  <h1>Cheating-Risk Scoring and Avatar<br>Feedback Mechanism</h1>
+
+  <p class="lead">The scoring layer converts independent detector observations into a
+  bounded, temporally smoothed risk score. It does not classify individual frames
+  as cheating. Instead, each sustained behaviour creates an episode whose points
+  depend on duration, evidence confidence and decay; the episodes are then capped
+  by evidence group and combined into a 0–100 score.</p>
+
+  <h2>6.1 Rationale for Event-Based Scoring</h2>
+
+  <p>Per-frame scoring is unstable: a single mislabelled frame would add points,
+  and a slow detector would accumulate evidence at a different rate from a fast
+  one. The implementation therefore separates <em>detection</em> from
+  <em>evidence</em>. A detector publishes a boolean or categorical signal; the
+  scoring engine owns the episode, its start time, its duration weight and its
+  decay. This makes the score independent of frame rate and allows old evidence
+  to fade without an explicit reset.</p>
+
+  <h2>6.2 Event Model and Episode Lifecycle</h2>
+
+  <p>Continuous events (gaze away, head away, phone visible, face absent,
+  multiple faces) start an episode on the first present sample. The episode
+  becomes fully weighted after a per-event duration, then decays exponentially
+  once the signal disappears. Pulse events (tab switch, repeated identity
+  failure) contribute their full weight immediately and decay from that point.</p>
+
+  <div class="eq">
+    <div class="body">
+      p<sub>i</sub>(t) = p<sub>i</sub>(t<sub>0</sub>) ·
+      exp[ − ln 2 · (t − t<sub>0</sub>) / T<sub>½,i</sub> ]
+    </div>
+    <div class="no">(6.1)</div>
+  </div>
+
+  <p>Here <em>p<sub>i</sub></em> is the points contributed by episode <em>i</em>,
+  <em>t<sub>0</sub></em> is the last update time, and
+  <em>T<sub>½,i</sub></em> is the event half-life in seconds. The half-life is
+  not a probability; it is a product-decided memory constant.</p>
+
+  <div class="footer">
+    <span>Design sample — placeholder content labelled</span>
+    <span class="num">18</span>
+    <span>A4 · 1-inch margins</span>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="running">
+    <span>Intelligent Proctoring Detection Framework</span>
+    <span>Chapter 6 · Scoring and Avatar</span>
+  </div>
+
+  <div class="callout" style="margin-top:0">
+    <strong>Key finding.</strong> The identity gate suppresses every behavioural
+    score until face verification succeeds. If verification does not complete
+    within 20 s, the interface reports “Human review required” rather than
+    presenting an unverified behavioural accusation.
+  </div>
+
+  <h2>6.3 Raw Score, Caps and Smoothing</h2>
+
+  <p>Episodes are summed inside their group, each group is clipped to its cap,
+  and the clipped groups are summed and bounded to 100. Writing
+  <em>C<sub>g</sub></em> for the cap of group <em>g</em>, the raw score is</p>
+
+  <div class="eq">
+    <div class="body">
+      R = min( 100, Σ<sub>g</sub> min( C<sub>g</sub>, Σ<sub>i∈g</sub> p<sub>i</sub> ) )
+    </div>
+    <div class="no">(6.2)</div>
+  </div>
+
+  <p>The displayed score is an exponential moving average of the raw score,
+  which prevents a single event from producing a visible jump:</p>
+
+  <div class="eq">
+    <div class="body">
+      S<sub>t</sub> = α R<sub>t</sub> + (1 − α) S<sub>t−1</sub>,
+      &nbsp;&nbsp; α = 0.5
+    </div>
+    <div class="no">(6.3)</div>
+  </div>
+
+  <figure>
+    <div class="diagram">
+      <div class="flow">
+        <div class="node"><b>Signal present</b>detector snapshot</div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Episode starts</b>record t<sub>0</sub></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Duration weight</b>f(Δt) rises to 1</div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Points</b>w · f(Δt) · c</div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Group cap</b>min(C<sub>g</sub>, Σp)</div>
+      </div>
+      <div class="flow" style="margin-top:4mm">
+        <div class="node"><b>Signal absent</b>hold 2 s</div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Inactive</b>no new message</div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Decay</b>half-life T<sub>½</sub></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Retention</b>drop below 0.05</div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Raw score</b>EMA → display</div>
+      </div>
+    </div>
+    <figcaption>Figure 6.1: Event-episode lifecycle, duration weighting and decay.
+      <span class="source">Source: <code>scoring.py</code>.</span></figcaption>
+  </figure>
+
+  <table>
+    <caption>Table 6.1: Evidence groups and maximum group contributions.</caption>
+    <thead>
+      <tr><th>Group</th><th>Evidence</th><th class="num">Cap</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Identity</td><td>Verification failure, multiple faces, face absent</td><td class="num">45</td></tr>
+      <tr><td>Attention</td><td>Gaze away, head away</td><td class="num">25</td></tr>
+      <tr><td>Objects</td><td>Phone visible</td><td class="num">45</td></tr>
+      <tr><td>Context</td><td>Browser tab switch</td><td class="num">30</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer">
+    <span>Design sample — placeholder content labelled</span>
+    <span class="num">19</span>
+    <span>A4 · 1-inch margins</span>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <div class="running">
+    <span>Intelligent Proctoring Detection Framework</span>
+    <span>Chapter 6 · Scoring and Avatar</span>
+  </div>
+
+  <h3 style="margin-top:0">6.3.1 Worked Example</h3>
+
+  <p>Assume verification has completed and, at <em>t</em> = 10 s, gaze away and
+  head away have been present since <em>t</em> = 0 while a phone has been visible
+  since <em>t</em> = 8 s. With the parameters in Table 6.1, the gaze episode
+  contributes 15 points, head 10 points, and the phone duration factor is
+  (2 − 1)/(5 − 1) = 0.25, giving 11.25 points.</p>
+
+  <table>
+    <caption>Table 6.2: Worked composition at t = 10 s.</caption>
+    <thead>
+      <tr><th>Component</th><th class="num">Points</th><th>Calculation</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Gaze away</td><td class="num">15.00</td><td>15 × 1.0 × 1.0</td></tr>
+      <tr><td>Head away</td><td class="num">10.00</td><td>10 × 1.0 × 1.0</td></tr>
+      <tr><td>Phone</td><td class="num">11.25</td><td>45 × 0.25 × 1.0</td></tr>
+      <tr><td>Attention group</td><td class="num">25.00</td><td>min(25, 15 + 10)</td></tr>
+      <tr><td>Objects group</td><td class="num">11.25</td><td>min(45, 11.25)</td></tr>
+      <tr><td>Raw score</td><td class="num">36.25</td><td>0 + 25 + 11.25 + 0</td></tr>
+      <tr><td>First EMA score</td><td class="num">36</td><td>first sample, S = R</td></tr>
+    </tbody>
+  </table>
+
+  <p>The displayed score is 36/100, category “Low”. If the previous smoothed
+  score had been 10, the EMA would instead be 0.5(36.25) + 0.5(10) = 23.1,
+  rounded to 23, still “Low”. The example validates the formula; it is not a
+  claim about a real student.</p>
+
+  <div class="callout">
+    <strong>Audit note.</strong> The score is heuristic and bounded. It is not a
+    probability that a student cheated, and the same points can arise from
+    different event combinations. The report must preserve that distinction.
+  </div>
+
+  <div class="footer">
+    <span>Design sample — placeholder content labelled</span>
+    <span class="num">20</span>
+    <span>A4 · 1-inch margins</span>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page">
+  <div class="running">
+    <span>Intelligent Proctoring Detection Framework</span>
+    <span>Chapter 6 · Scoring and Avatar</span>
+  </div>
+
+  <h2>6.10 Avatar State Machine</h2>
+
+  <p>The avatar consumes the score snapshot and the active contributions. Entry
+  to a more severe state is immediate; downgrade requires persistence to prevent
+  flicker at a boundary. The controller owns the label and message; the browser
+  adapter only maps the state to a 3D expression.</p>
+
+  <figure>
+    <div class="diagram">
+      <div class="flow">
+        <div class="state s-neutral"><b>Neutral</b>0–19 · All good<br>expression: neutral</div>
+        <div class="arrow">→ 20</div>
+        <div class="state s-alert"><b>Alert</b>20–49 · Stay focused<br>expression: concerned</div>
+        <div class="arrow">→ 50</div>
+        <div class="state s-warning"><b>Warning</b>50–79 · Follow guidelines<br>expression: angry</div>
+        <div class="arrow">→ 80</div>
+        <div class="state s-critical"><b>Critical</b>80–100 · Correct behaviour<br>expression: angry</div>
+      </div>
+      <div class="flow" style="margin-top:4mm">
+        <div class="state s-muted" style="flex:1"><b>Monitoring</b>camera off, identity pending or failed<br>expression: neutral · tone: muted</div>
+      </div>
+      <div class="small" style="margin-top:3mm; text-align:center">
+        Exit thresholds: alert → neutral at 17 · warning → alert at 47 · critical → warning at 77.
+        Downgrade persistence 3 s; neutral recovery 10 s.
+      </div>
+    </div>
+    <figcaption>Figure 6.2: Avatar state machine, entry/exit thresholds and expression mapping.
+      <span class="source">Source: <code>avatar.py</code>, <code>dashboard-avatar.js</code>.</span></figcaption>
+  </figure>
+
+  <table>
+    <caption>Table 6.3: Avatar state, expression, label and scoring effect.</caption>
+    <thead>
+      <tr><th>Server state</th><th>Score</th><th>Label</th><th>3D expression</th><th>Scoring effect</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>neutral</td><td>0–19</td><td>All good</td><td>neutral</td><td>None</td></tr>
+      <tr><td>alert</td><td>20–49</td><td>Please stay focused</td><td>concerned</td><td>None</td></tr>
+      <tr><td>warning</td><td>50–79</td><td>Please follow the guidelines</td><td>angry</td><td>None</td></tr>
+      <tr><td>critical</td><td>80–100</td><td>Please correct your behaviour</td><td>angry</td><td>None</td></tr>
+      <tr><td>monitoring</td><td>—</td><td>Identity check / Monitoring paused</td><td>neutral</td><td>None</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.11 Message Selection and Priority</h3>
+
+  <p>Only contributions with <code>active = true</code> are eligible. Phone
+  evidence has priority 100; two or more attention indicators priority 90; gaze
+  80; head 70; tab switch 60; multiple faces 50; face absent 40; identity
+  failure 35. A message is held for at least 8 s and the same message is not
+  repeated within 10 s, so the avatar does not chatter when the score oscillates.</p>
+
+  <div class="footer">
+    <span>Design sample — placeholder content labelled</span>
+    <span class="num">21</span>
+    <span>A4 · 1-inch margins</span>
+  </div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+  <div class="running">
+    <span>Intelligent Proctoring Detection Framework</span>
+    <span>Chapter 7 · User Interface</span>
+  </div>
+
+  <h2>7.3 Live Monitoring Dashboard</h2>
+
+  <p>The dashboard keeps the live feed, the 3D invigilator and the cheating score
+  stationary while the selected detection results scroll independently. The
+  full-width tab bar sits below the session banner, so the five detection
+  modules remain reachable without occupying the results panel.</p>
+
+  <figure>
+    <div class="shot">
+      <div class="shot-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span style="margin-left:auto" class="placeholder-tag">placeholder — insert approved screenshot</span>
+      </div>
+      <div class="shot-grid">
+        <div class="shot-video">Live camera feed<br>(de-identified capture)</div>
+        <div>
+          <div class="shot-card">3D avatar</div>
+          <div class="shot-card">Avatar message</div>
+          <div class="shot-card">Cheating risk</div>
+        </div>
+        <div>
+          <div class="shot-card" style="height:18mm">Eye tracking</div>
+          <div class="shot-card" style="height:18mm">Head tracking</div>
+          <div class="shot-card" style="height:18mm">Verification</div>
+        </div>
+      </div>
+    </div>
+    <figcaption>Figure 6.3: Dashboard layout: full-width tabs, live feed, avatar,
+      risk card and independently scrollable results panel.
+      <span class="source">Placeholder mock based on the implemented layout; replace
+      with an approved, de-identified screenshot before submission.</span></figcaption>
+  </figure>
+
+  <p>At 1440 × 900 the implemented monitor panel measures 1358 px wide; the video
+  is 702 × 531 px, the avatar card 250 × 283 px and the risk card 250 × 142 px.
+  The detection panel is 380 px wide with its own scroll area. These are measured
+  layout values, not evaluation results.</p>
+
+  <table>
+    <caption>Table 6.4: Dashboard regions and their data sources.</caption>
+    <thead>
+      <tr><th>Region</th><th>Content</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Top banner</td><td>Student, verification state, tab lock, End Session</td><td>Jinja + <code>/status</code></td></tr>
+      <tr><td>Tab bar</td><td>Eye, head, verification, audio, object</td><td>Static tabs + JS</td></tr>
+      <tr><td>Left</td><td>MJPEG feed and eye/head/audio status boxes</td><td><code>/video_feed</code>, <code>/status</code></td></tr>
+      <tr><td>Middle</td><td>3D avatar, message bubble, risk score</td><td><code>avatar</code>, <code>risk</code></td></tr>
+      <tr><td>Right</td><td>Selected module metrics</td><td><code>/status</code> and module endpoints</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer">
+    <span>Design sample — placeholder content labelled</span>
+    <span class="num">22</span>
+    <span>A4 · 1-inch margins</span>
+  </div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page">
+  <div class="running">
+    <span>Intelligent Proctoring Detection Framework</span>
+    <span>Front matter · Lists</span>
+  </div>
+
+  <h2 style="margin-top:0">List of Figures</h2>
+
+  <table class="lof">
+    <thead><tr><th>No.</th><th>Figure</th><th>Page</th></tr></thead>
+    <tbody>
+      <tr><td>6.1</td><td>Event-episode lifecycle, duration weighting and decay</td><td>16</td></tr>
+      <tr><td>6.2</td><td>Avatar state machine and expression mapping</td><td>17</td></tr>
+      <tr><td>6.3</td><td>Dashboard layout with fixed monitor and scrollable results</td><td>18</td></tr>
+      <tr><td>6.4</td><td>Message-priority decision tree</td><td>19</td></tr>
+      <tr><td>8.1</td><td>Gaze confusion matrix (to be populated after testing)</td><td>23</td></tr>
+      <tr><td>8.2</td><td>Face-verification ROC curve (to be populated)</td><td>24</td></tr>
+    </tbody>
+  </table>
+
+  <p class="small">Proposed pagination; page numbers are refreshed automatically
+  after typesetting. Entries marked “to be populated” are planned evaluation
+  figures and must not be printed until the corresponding experiment is run.</p>
+
+  <h2>List of Tables</h2>
+
+  <table class="lof">
+    <thead><tr><th>No.</th><th>Table</th><th>Page</th></tr></thead>
+    <tbody>
+      <tr><td>6.1</td><td>Evidence groups and maximum group contributions</td><td>16</td></tr>
+      <tr><td>6.2</td><td>Worked composition of the risk score</td><td>17</td></tr>
+      <tr><td>6.3</td><td>Avatar state, expression, label and scoring effect</td><td>18</td></tr>
+      <tr><td>6.4</td><td>Dashboard regions and data sources</td><td>19</td></tr>
+      <tr><td>8.1</td><td>Dataset summary (to be completed after collection)</td><td>22</td></tr>
+      <tr><td>8.2</td><td>Metric-selection matrix</td><td>22</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:8mm">
+    <strong>Source attribution.</strong> Equations 6.1–6.3 and Tables 6.1–6.3 are
+    derived from <code>scoring.py</code> and <code>avatar.py</code> at commit
+    <code>536b613</code>. The dashboard measurements in §7.3 were taken from the
+    rendered implementation at 1440 × 900. No experimental accuracy value is
+    shown in this sample.
+  </div>
+
+  <div class="footer">
+    <span>Design sample — placeholder content labelled</span>
+    <span class="num">xi</span>
+    <span>A4 · 1-inch margins</span>
+  </div>
+</section>
+
+</body>
+</html>
