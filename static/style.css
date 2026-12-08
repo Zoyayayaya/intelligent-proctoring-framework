@@ -805,9 +805,18 @@ body[data-session-phase="ending"] .report-generation {
     grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
     gap: 14px;
     align-items: stretch;
-    height: calc(100vh - 230px);
+    height: calc(100vh - 306px);
     min-height: 540px;
     margin: 12px 20px 20px;
+}
+
+/* Detection tabs span the dashboard above the three-column layout. */
+.detection-nav {
+    margin: 0 20px;
+}
+
+.detection-nav .tracking-tabs {
+    width: 100%;
 }
 
 .monitor-panel {
@@ -852,19 +861,6 @@ body[data-session-phase="ending"] .report-generation {
     overflow-y: auto;
     padding-right: 4px;
     scrollbar-width: thin;
-}
-
-.right-panel .tracking-tabs {
-    flex: 0 0 auto;
-    margin-bottom: 8px;
-    flex-wrap: wrap;
-    overflow: visible;
-}
-
-.right-panel .tab {
-    flex: 0 0 auto;
-    font-size: 0.8rem;
-    padding: 7px 11px;
 }
 
 /* Compact bar shown after a student session is active. */
@@ -979,7 +975,7 @@ body[data-session-phase="ending"] .report-generation {
 }
 
 .monitor-side .risk-panel {
-    flex: 1;
+    flex: 0 0 auto;
     margin: 0;
     display: flex;
     flex-direction: column;
@@ -1409,8 +1405,8 @@ body[data-session-phase="ending"] .report-generation {
 @media (max-width: 1100px) {
     .main-container {
         grid-template-columns: minmax(0, 1fr) 270px;
-        height: calc(100vh - 190px);
-        min-height: 0;
+        height: calc(100vh - 270px);
+        min-height: 420px;
     }
 
     h1 {
@@ -1471,6 +1467,10 @@ body[data-session-phase="ending"] .report-generation {
         height: auto;
         min-height: 0;
         margin: 12px;
+    }
+
+    .detection-nav {
+        margin: 0 12px;
     }
 
     .monitor-panel {
