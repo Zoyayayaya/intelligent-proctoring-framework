@@ -4,7 +4,7 @@
     <title>Cheating Surveillance System</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261208-4">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261208-9">
 </head>
 <body>
     <div class="container">
@@ -72,66 +72,71 @@
         {% endif %}
         
         <div class="main-container">
-            <div class="tracking-tabs">
-                <div class="tab active" data-tab="eye-tracking">Eye Tracking</div>
-                <div class="tab" data-tab="head-tracking">Head Tracking</div>
-                <div class="tab" data-tab="verification">Face Verification</div>
-                <div class="tab" data-tab="audio-monitoring">Audio Monitoring</div>
-                <div class="tab" data-tab="object-detection">Object Detection</div>
-            </div>
+            <div class="monitor-panel">
+                <div class="left-panel">
+                    <div class="video-container">
+                        <img id="video" src="{{ url_for('video_feed') }}" alt="Video Feed">
+                    </div>
 
-            <div class="left-panel">
-                <div class="video-container">
-                    <img id="video" src="{{ url_for('video_feed') }}" alt="Video Feed">
-                </div>
-                
-                <div class="status-container">
-                    <div id="eye-status" class="status-indicator status-box no-face">
-                        Eyes: Initializing...
-                    </div>
-                    <div id="head-status" class="status-indicator status-box no-face">
-                        Head: Initializing...
-                    </div>
-                    <div id="audio-status" class="status-indicator status-box inactive">
-                        Audio: Inactive
-                    </div>
-                </div>
-            </div>
-
-            <div class="right-panel">
-                <div id="avatar-card" class="avatar-card" data-state="neutral">
-                    <div class="avatar-figure">
-                        <div id="dashboard-avatar-3d" class="avatar-3d-stage"
-                             role="img" aria-label="Virtual invigilator"></div>
-                    </div>
-                    <div class="avatar-copy">
-                        <div class="avatar-header">
-                            <span class="avatar-name">Virtual invigilator</span>
-                            <span id="avatar-state" class="avatar-state">All good</span>
+                    <div class="status-container">
+                        <div id="eye-status" class="status-indicator status-box no-face">
+                            Eyes: Initializing...
                         </div>
-                        <div id="avatar-bubble" class="avatar-bubble"
-                             aria-live="polite"></div>
+                        <div id="head-status" class="status-indicator status-box no-face">
+                            Head: Initializing...
+                        </div>
+                        <div id="audio-status" class="status-indicator status-box inactive">
+                            Audio: Inactive
+                        </div>
                     </div>
                 </div>
 
-                <div id="risk-panel" class="risk-panel" data-category="pending">
-                    <div class="risk-header">
-                        <span class="risk-title">Cheating Risk</span>
-                        <span id="risk-category" class="risk-category">Identity check</span>
+                <div class="monitor-side">
+                    <div id="avatar-card" class="avatar-card" data-state="neutral">
+                        <div class="avatar-figure">
+                            <div id="dashboard-avatar-3d" class="avatar-3d-stage"
+                                 role="img" aria-label="Virtual invigilator"></div>
+                        </div>
+                        <div class="avatar-copy">
+                            <div class="avatar-header">
+                                <span class="avatar-name">Virtual invigilator</span>
+                                <span id="avatar-state" class="avatar-state">All good</span>
+                            </div>
+                            <div id="avatar-bubble" class="avatar-bubble"
+                                 aria-live="polite"></div>
+                        </div>
                     </div>
-                    <div class="risk-score-row">
-                        <span id="risk-score" class="risk-score">--</span>
-                        <span class="risk-max">/100</span>
+
+                    <div id="risk-panel" class="risk-panel" data-category="pending">
+                        <div class="risk-header">
+                            <span class="risk-title">Cheating Risk</span>
+                            <span id="risk-category" class="risk-category">Identity check</span>
+                        </div>
+                        <div class="risk-score-row">
+                            <span id="risk-score" class="risk-score">--</span>
+                            <span class="risk-max">/100</span>
+                        </div>
+                        <div class="risk-bar">
+                            <div id="risk-bar-fill" class="risk-bar-fill" style="width: 0%"></div>
+                        </div>
+                        <div id="risk-contributions" class="risk-contributions">
+                            Score starts after identity verification.
+                        </div>
+                        <div id="risk-meta" class="risk-meta"></div>
                     </div>
-                    <div class="risk-bar">
-                        <div id="risk-bar-fill" class="risk-bar-fill" style="width: 0%"></div>
-                    </div>
-                    <div id="risk-contributions" class="risk-contributions">
-                        Score starts after identity verification.
-                    </div>
-                    <div id="risk-meta" class="risk-meta"></div>
+                </div>
+            </div>
+
+            <aside class="right-panel">
+                <div class="tracking-tabs">
+                    <div class="tab active" data-tab="eye-tracking">Eye Tracking</div>
+                    <div class="tab" data-tab="head-tracking">Head Tracking</div>
+                    <div class="tab" data-tab="verification">Face Verification</div>
+                    <div class="tab" data-tab="audio-monitoring">Audio Monitoring</div>
+                    <div class="tab" data-tab="object-detection">Object Detection</div>
                 </div>
 
+                <div class="detection-scroll">
                 <div id="eye-tracking" class="tab-content active">
                     <h2>Eye Tracking Metrics</h2>
                     
@@ -264,7 +269,8 @@
                     <div class="metric-title">Detected Object Classes:</div>
                     <div id="object-classes-detected" class="common-words">None</div>
                 </div>
-            </div>
+                </div>
+            </aside>
         </div>
 
         <div class="controls">
@@ -304,8 +310,8 @@
 
     <!-- Include JavaScript file -->
     <script src="{{ url_for('static', filename='session_state.js') }}?v=20261205-1"></script>
-    <script src="{{ url_for('static', filename='script.js') }}?v=20261205-1"></script>
+    <script src="{{ url_for('static', filename='script.js') }}?v=20261208-1"></script>
     <script type="module"
-            src="{{ url_for('static', filename='avatar3d/dashboard-avatar.js') }}?v=20261206-1"></script>
+            src="{{ url_for('static', filename='avatar3d/dashboard-avatar.js') }}?v=20261208-1"></script>
 </body>
 </html>
