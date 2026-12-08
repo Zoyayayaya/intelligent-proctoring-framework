@@ -2,31 +2,40 @@
 <html>
 <head>
     <title>Cheating Surveillance System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261206-3">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261208-4">
 </head>
 <body>
     <div class="container">
         <h1>Intelligent Proctoring Detection Framework</h1>
         <!-- User selection and verification section -->
+        {% if current_user.user_id is not none %}
+        <div class="session-bar">
+            <div class="session-id">
+                <span class="session-kicker">Active session</span>
+                <div id="verification-status" class="status-indicator not-verified">
+                    User #{{ current_user.user_id }}: Not Verified
+                </div>
+            </div>
+            <div class="session-tools">
+                <div id="tab-lock-info" style="color:red; font-weight:bold;">Tab locked for <span id="tab-timer">30</span> seconds...</div>
+                <a id="download-recording-btn" class="btn btn-primary" style="display: none;">Download Recording</a>
+                <form action="{{ url_for('end_session') }}" method="post" class="end-session-form" id="end-session-form">
+                    <button type="submit" class="btn btn-danger" id="end-session-btn">End Session</button>
+                </form>
+            </div>
+        </div>
+        {% else %}
         <div class="user-section">
-            <div id="tab-lock-info" style="color:red; font-weight:bold;">Tab locked for <span id="tab-timer">30</span> seconds...</div>
             <h2>User Selection</h2>
-            <a id="download-recording-btn" class="btn btn-primary" style="display: none;">Download Recording</a>
 
             <div class="user-verification-status">
-                {% if current_user.user_id is not none %}
-<div id="verification-status" class="status-indicator not-verified">
-    User #{{ current_user.user_id }}: Not Verified
-</div>
-{% else %}
-<div id="verification-status" class="status-indicator not-verified">
-    No User Selected
-</div>
-{% endif %}
-
+                <div id="verification-status" class="status-indicator not-verified">
+                    No User Selected
+                </div>
             </div>
-            
+
             <div class="users-list">
                 <h3>Registered Users</h3>
                 {% if users %}
@@ -54,14 +63,23 @@
                 {% else %}
                 <p>No registered users. Please register a new user.</p>
                 {% endif %}
-                
+
                 <div class="register-link">
                     <a href="{{ url_for('register') }}" class="btn btn-success">Register New User</a>
                 </div>
             </div>
         </div>
+        {% endif %}
         
         <div class="main-container">
+            <div class="tracking-tabs">
+                <div class="tab active" data-tab="eye-tracking">Eye Tracking</div>
+                <div class="tab" data-tab="head-tracking">Head Tracking</div>
+                <div class="tab" data-tab="verification">Face Verification</div>
+                <div class="tab" data-tab="audio-monitoring">Audio Monitoring</div>
+                <div class="tab" data-tab="object-detection">Object Detection</div>
+            </div>
+
             <div class="left-panel">
                 <div class="video-container">
                     <img id="video" src="{{ url_for('video_feed') }}" alt="Video Feed">
@@ -77,14 +95,6 @@
                     <div id="audio-status" class="status-indicator status-box inactive">
                         Audio: Inactive
                     </div>
-                </div>
-                
-                <div class="tracking-tabs">
-                    <div class="tab active" data-tab="eye-tracking">Eye Tracking</div>
-                    <div class="tab" data-tab="head-tracking">Head Tracking</div>
-                    <div class="tab" data-tab="verification">Face Verification</div>
-                    <div class="tab" data-tab="audio-monitoring">Audio Monitoring</div>
-                    <div class="tab" data-tab="object-detection">Object Detection</div>
                 </div>
             </div>
 
@@ -294,10 +304,6 @@
             <label for="duration">Select Time Duration (minutes):</label>
             <input type="number" id="duration" name="duration" min="1" max="120" required>
             <button type="submit" class="btn btn-primary">Generate PDF Report</button>
-        </form>
-
-        <form action="{{ url_for('end_session') }}" method="post" class="end-session-form" id="end-session-form">
-            <button type="submit" class="btn btn-danger" id="end-session-btn">End Session</button>
         </form>
     </div>
 
