@@ -25,23 +25,25 @@ The dashboard is now a single monitoring panel plus a separate detection panel:
 - 3D proctor avatar in the top right;
 - avatar name/state/message directly below the avatar;
 - cheating score directly below the message;
-- detection tabs and metrics in a separate right-hand panel that scrolls on
-  its own.
+- a full-width detection tab bar below the session banner;
+- detection results in a separate right-hand panel that scrolls on its own.
 
 Measured at **1440×900**:
 
 | Element | Size |
 | --- | --- |
-| Live video | 702 × 607 px |
+| Detection tab bar | full width (1358 px), single row |
+| Live video | 702 × 531 px |
 | 3D avatar card | 250 × 283 px |
-| Risk / score panel | 250 × 375 px |
+| Risk / score panel | 250 × 142 px, content-sized |
 | Detection panel | 380 px wide, internal scroll |
 
 Verified that scrolling the detection panel does not move the video, avatar or
 score. The page container was widened from 1100 px to 1400 px.
 
-Narrow panes (for example the ~800 px in-app browser) fall back to a 272 × 344
-video with a 150 px side column. A "focus video" toggle is not implemented.
+Narrow panes (for example the ~800 px in-app browser) fall back to a 272 × 347
+video with a 150 px side column; the tab bar scrolls horizontally when it does
+not fit. A "focus video" toggle is not implemented.
 
 ### 3D avatar only
 
