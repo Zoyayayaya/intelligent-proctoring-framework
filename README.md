@@ -19,8 +19,7 @@ logs) is intentionally excluded.
 - **Risk scoring** — event episodes with deduplication, decay, group caps and
   EMA smoothing in `scoring.py`.
 - **Virtual invigilator** — server-side four-state message controller
-  (`avatar.py`) plus a reusable Three.js 3D avatar with three expressions and a
-  fallback SVG card.
+  (`avatar.py`) plus a reusable Three.js 3D avatar with three expressions.
 - **Dashboard** — Flask/Jinja templates and vanilla JavaScript with MJPEG video,
   polling, metrics and PDF reporting.
 - **Operations** — tuning via `IPF_*` environment variables, benchmark scripts,
@@ -105,7 +104,7 @@ camera thread ──► latest-frame slot ──► eye/head analysis thread
                         └──► object detection worker (YOLOv4-tiny, phone only)
 
 detectors ──► /status ──► risk scoring ──► avatar state controller
-                                      └──► dashboard (SVG fallback + 3D avatar)
+                                      └──► dashboard (3D avatar)
 ```
 
 The 3D dashboard adapter (`static/avatar3d/dashboard-avatar.js`) maps the
@@ -138,7 +137,7 @@ audio_detector.py       microphone monitoring and speech capture
 scoring.py              event-based risk engine
 avatar.py               server-side four-state avatar messages
 templates/              dashboard, registration, alternate registration
-static/                 dashboard JS/CSS, SVG fallbacks, 3D avatar component
+static/                 dashboard JS/CSS and the 3D avatar component
 tests/                  avatar, gaze and head-metric regression tests
 benchmarks/             component and pipeline benchmarks
 docs/                   architecture and optimization notes
@@ -172,9 +171,9 @@ Supported expressions are `neutral`, `concerned` and `angry`. See
 [`static/avatar3d/README.md`](static/avatar3d/README.md) for the API,
 performance notes, disposal behavior and the standalone demo.
 
-The dashboard keeps the original SVG illustrations as a fallback if WebGL is
-unavailable. The 3D context is disposed on `pagehide`, including End Session
-navigation.
+The dashboard uses only the 3D avatar. If WebGL is unavailable, the avatar
+stage shows an unavailable notice instead of a second 2D character. The 3D
+context is disposed on `pagehide`, including End Session navigation.
 
 ---
 

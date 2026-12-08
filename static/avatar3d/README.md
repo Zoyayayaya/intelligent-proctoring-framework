@@ -41,8 +41,8 @@ attributes that the existing dashboard already sets from `/status`:
 | `tone="muted"` (camera/identity monitoring) | `neutral` | gray |
 
 The card label and message remain server-driven. If WebGL is unavailable, the
-adapter logs the error and leaves the original SVG invigilator visible. The 3D
-context is disposed on `pagehide`, including the End Session redirect.
+adapter logs the error and shows an unavailable notice; no 2D avatar is rendered.
+The 3D context is disposed on `pagehide`, including the End Session redirect.
 
 No scoring, polling or avatar-message logic is changed by the adapter.
 
@@ -129,7 +129,7 @@ character.js        procedural head/face/hair/body geometry and rig
 expressions.js      state targets and expression controller
 idle.js             blinking, breathing, sway and saccades
 stage.js            renderer, camera fit, lights, stats, disposal
-dashboard-avatar.js dashboard state mapping and fallback
+dashboard-avatar.js dashboard state mapping only
 demo.html/.css/.js  standalone demo
 embed-example.html  independent host-page example
 vendor/             Three.js r187 module + MIT licence
@@ -146,7 +146,7 @@ No package manager is required at runtime. `vendor/three.module.js` imports
   mouth opens only slightly by design.
 - Idle motion is tuned for a calm interface character; there is no full-body rig
   or inverse kinematics.
-- WebGL is required for the 3D version; the dashboard falls back to SVG.
+- WebGL is required; the dashboard shows an unavailable notice if it fails.
 - The standalone component throws if WebGL is unavailable; the dashboard adapter
   catches it.
 - The demo’s FPS counter is a rolling half-second measurement and starts low

@@ -343,19 +343,9 @@ function renderAvatar(avatar) {
     const state = ['neutral', 'alert', 'warning', 'critical'].includes(avatar.state)
         ? avatar.state
         : 'neutral';
-    const asset = ['neutral', 'alert', 'warning', 'critical'].includes(avatar.asset)
-        ? avatar.asset
-        : state;
 
     card.dataset.state = state;
     card.dataset.tone = avatar.tone || state;
-
-    const image = document.getElementById('avatar-image');
-    if (image && image.dataset.asset !== asset) {
-        image.src = `${card.dataset.avatarBase}${asset}.svg`;
-        image.dataset.asset = asset;
-        image.alt = `Virtual invigilator — ${avatar.label || state}`;
-    }
 
     const stateLabel = document.getElementById('avatar-state');
     if (stateLabel) {

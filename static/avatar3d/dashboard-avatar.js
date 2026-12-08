@@ -6,8 +6,6 @@
  * `#avatar-card[data-state]`, which `static/script.js` already updates from
  * `/status`. This module only translates those states into the three 3D
  * expressions. It does not touch scoring, messages or polling.
- *
- * If WebGL is unavailable, the existing SVG remains visible as a fallback.
  */
 
 import { createAvatar } from './index.js';
@@ -21,7 +19,6 @@ const EXPRESSION_BY_STATE = Object.freeze({
 
 const card = document.getElementById('avatar-card');
 const stage = document.getElementById('dashboard-avatar-3d');
-const fallback = document.getElementById('avatar-image');
 
 function expressionForCard() {
   const state = card?.dataset.state || 'neutral';
@@ -40,11 +37,10 @@ function init() {
       transparent: true,
     });
   } catch (error) {
-    console.error('[dashboard-avatar] 3D avatar unavailable; keeping SVG fallback.', error);
+    console.error('[dashboard-avatar] 3D avatar unavailable.', error);
+    stage.classList.add('avatar-3d-unavailable');
     return;
   }
-
-  if (fallback) fallback.hidden = true;
 
   const sync = () => {
     if (!card) return;

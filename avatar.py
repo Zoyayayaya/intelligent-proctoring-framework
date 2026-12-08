@@ -55,7 +55,6 @@ class AvatarController:
         self.label = _LABELS[STATE_NEUTRAL]
         self.message = ""
         self.tone = "neutral"
-        self.asset = "neutral"
         self.monitoring = False
         self.updated_at = time.time() if now is None else now
         self._lower_candidate = None
@@ -123,7 +122,6 @@ class AvatarController:
 
         self.monitoring = False
         self.tone = self.state
-        self.asset = self.state
         self.label = _LABELS[self.state]
 
         active = [
@@ -140,7 +138,6 @@ class AvatarController:
             "label": self.label,
             "message": self.message,
             "tone": self.tone,
-            "asset": self.asset,
             "monitoring": self.monitoring,
             "message_revision": self._message_revision,
             "updated_at": round(self.updated_at, 3),
@@ -287,7 +284,6 @@ class AvatarController:
         self.label = label
         self.message = message
         self.tone = "muted"
-        self.asset = "neutral"
         self.monitoring = True
         self._lower_candidate = None
         self._lower_since = 0.0

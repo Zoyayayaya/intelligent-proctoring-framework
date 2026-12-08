@@ -1213,15 +1213,16 @@ body[data-session-phase="ending"] .report-generation {
     height: 100%;
 }
 
-.avatar-figure img {
+.avatar-3d-stage.avatar-3d-unavailable::after {
+    content: "3D avatar unavailable";
     position: absolute;
     inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-    padding: 18px;
-    object-fit: contain;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-align: center;
 }
 
 .avatar-card[data-state="neutral"] .avatar-figure {

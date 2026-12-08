@@ -163,7 +163,6 @@ The 3D avatar is a separate ES module with:
 - an independent idle controller (blink, breathing, sway, saccades);
 - a transparent canvas, DPR cap 1.5, 30 fps target;
 - a `MutationObserver` adapter in the dashboard;
-- an SVG fallback when WebGL is unavailable;
 - disposal on `pagehide`.
 
 No 3D frame data is sent to the backend.
@@ -203,6 +202,7 @@ Deployment files:
   load.
 - Missing YOLO weights: the detector attempts a runtime download; use the setup
   script for a deterministic install.
-- No WebGL: the 3D adapter logs the failure and leaves the SVG fallback visible.
+- No WebGL: the 3D adapter logs the failure and shows an unavailable notice; no
+  second 2D avatar is rendered.
 - Hidden tab: polling and 3D rendering pause to avoid background CPU use.
 - Multiple workers: unsupported because of process-local camera/session state.
