@@ -1,0 +1,179 @@
+{
+  "confidence_type": "heuristic threshold-relative percentage, not a probability",
+  "labels": [
+    "head_straight",
+    "looking_down",
+    "looking_left",
+    "looking_right",
+    "looking_up",
+    "slight_movement",
+    "slight_tilt_left",
+    "slight_tilt_right"
+  ],
+  "modality": "head",
+  "n_predictions": 615,
+  "n_scored": 615,
+  "report": {
+    "accuracy": 0.2,
+    "accuracy_ci95": [
+      0.170292,
+      0.233433
+    ],
+    "confusion_matrix": [
+      [
+        123,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        110,
+        0,
+        0,
+        0,
+        0,
+        13,
+        0,
+        0
+      ],
+      [
+        44,
+        0,
+        0,
+        0,
+        0,
+        65,
+        14,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        86
+      ],
+      [
+        121,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "labels": [
+      "head_straight",
+      "looking_down",
+      "looking_left",
+      "looking_right",
+      "looking_up",
+      "slight_movement",
+      "slight_tilt_left",
+      "slight_tilt_right"
+    ],
+    "macro": {
+      "f1": 0.058239,
+      "precision": 0.037963,
+      "recall": 0.125
+    },
+    "n": 615,
+    "per_class": {
+      "head_straight": {
+        "f1": 0.465909,
+        "precision": 0.303704,
+        "recall": 1.0,
+        "support": 123
+      },
+      "looking_down": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 123
+      },
+      "looking_left": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 123
+      },
+      "looking_right": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 123
+      },
+      "looking_up": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 123
+      },
+      "slight_movement": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "slight_tilt_left": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "slight_tilt_right": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      }
+    },
+    "weighted": {
+      "f1": 0.093182,
+      "precision": 0.060741,
+      "recall": 0.2
+    }
+  },
+  "roc_auc": "not computed: only hard labels and heuristic confidence are exposed",
+  "split": "test",
+  "status": "run"
+}

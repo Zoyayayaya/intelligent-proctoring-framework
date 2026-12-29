@@ -1,29 +1,34 @@
+﻿"""Compatibility checks for the legacy ``EyeTracker.classify_gaze`` wrapper.
+
+The full classifier behaviour lives in ``test_gaze_classifier.py``.
+"""
+
 import unittest
 
 from eye_tracker import EyeTracker
 
 
-class GazeVerticalDirectionTests(unittest.TestCase):
+class LegacyGazeWrapperTests(unittest.TestCase):
     def setUp(self):
         self.tracker = EyeTracker.__new__(EyeTracker)
-        self.tracker.max_y_value = 0.2
-        self.tracker.min_y_value = -0.2
-        self.tracker.calibration_complete = True
-        self.tracker.UP_THRESHOLD_MULTIPLIER = 0.8
-        self.tracker.DOWN_THRESHOLD_MULTIPLIER = 0.9
 
-    def classify(self, rel_y):
-        return self.tracker.classify_gaze(
-            0.0, rel_y, 0.0, 0.0, 0.08, 0.05)[0]
+    def classify(self, x, y):
+        return self.tracker.classify_gaze(x, y, 0.0, 0.0, 0.09, 0.12)[0]
 
-    def test_negative_vertical_offset_is_looking_up(self):
-        self.assertEqual(self.classify(-0.10), "looking_up")
+    def test_center(self):
+        self.assertEqual(self.classify(0.0, 0.0), "looking_at_screen")
 
-    def test_positive_vertical_offset_is_looking_down(self):
-        self.assertEqual(self.classify(0.10), "looking_down")
+    def test_up(self):
+        self.assertEqual(self.classify(0.0, -0.20), "looking_up")
 
-    def test_centered_is_looking_at_screen(self):
-        self.assertEqual(self.classify(0.0), "looking_at_screen")
+    def test_down(self):
+        self.assertEqual(self.classify(0.0, 0.20), "looking_down")
+
+    def test_left(self):
+        self.assertEqual(self.classify(-0.20, 0.0), "looking_left")
+
+    def test_right(self):
+        self.assertEqual(self.classify(0.20, 0.0), "looking_right")
 
 
 if __name__ == "__main__":

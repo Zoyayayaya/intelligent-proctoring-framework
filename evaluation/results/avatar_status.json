@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    "results/avatar_checks.json",
+    "results/avatar_timeline.csv",
+    "results/figures/avatar_state_timeline.png",
+    "results/figures/avatar_state_timeline.pdf"
+  ],
+  "checks_passed": 13,
+  "checks_total": 13,
+  "note": "State/message correctness only; latency and deterrence are separate.",
+  "status": "run"
+}

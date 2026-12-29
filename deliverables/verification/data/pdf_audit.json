@@ -1,0 +1,307 @@
+{
+  "pdf": "C:\\Users\\hp\\Desktop\\intelligent-proctoring-framework\\docs\\report\\Intelligent-Proctoring-Technical-Report.pdf",
+  "size_bytes": 24628094,
+  "page_count": 45,
+  "target_pages": [
+    35,
+    42
+  ],
+  "page_count_in_target": false,
+  "total_words": 14379,
+  "mean_words_per_page": 319.5,
+  "images": 8,
+  "fonts": {
+    "AAAAAA+TimesNewRomanPS-BoldMT": 43,
+    "BAAAAA+TimesNewRomanPSMT": 45,
+    "CAAAAA+TimesNewRomanPS-ItalicMT": 25,
+    "Helvetica": 44,
+    "Times-Roman": 44,
+    "DAAAAA+Consolas": 13,
+    "EAAAAA+CambriaMath": 5
+  },
+  "near_empty_pages": [],
+  "high_density_pages": [],
+  "placeholders": [
+    "[Degree Programme]",
+    "[Department Name]",
+    "[External Examiner]",
+    "[Head of Department]",
+    "[Institution Name]",
+    "[Roll / Registration Number]",
+    "[Supervisor Name]",
+    "[Surname]"
+  ],
+  "placeholder_count": 8,
+  "pages": [
+    {
+      "page": 1,
+      "words": 47,
+      "images": 0,
+      "first_line": "[Institution Name] [Department of Computer Science and Engineering] Intelligent Proctoring Detection Framework"
+    },
+    {
+      "page": 2,
+      "words": 102,
+      "images": 0,
+      "first_line": "CERTIFICATE This is to certify that the project report entitled \u201cIntelligent Proctoring"
+    },
+    {
+      "page": 3,
+      "words": 85,
+      "images": 0,
+      "first_line": "DECLARATION I declare that this report is my own work and that"
+    },
+    {
+      "page": 4,
+      "words": 77,
+      "images": 0,
+      "first_line": "ACKNOWLEDGEMENTS I thank my supervisor, [Supervisor Name], for guidance on scope, evaluation"
+    },
+    {
+      "page": 5,
+      "words": 278,
+      "images": 0,
+      "first_line": "ABSTRACT Online examinations remove the physical examination room but not the integrity"
+    },
+    {
+      "page": 6,
+      "words": 311,
+      "images": 0,
+      "first_line": "EXECUTIVE SUMMARY This report presents a working multimodal proctoring prototype and an"
+    },
+    {
+      "page": 7,
+      "words": 340,
+      "images": 0,
+      "first_line": "TABLE OF CONTENTS Certificate i Declaration ii Acknowledgements iii Abstract iv Executive"
+    },
+    {
+      "page": 8,
+      "words": 371,
+      "images": 0,
+      "first_line": "6.2 Event Model and Episode Lifecycle 15 6.3 Continuous-Event Accumulation and Duration"
+    },
+    {
+      "page": 9,
+      "words": 89,
+      "images": 0,
+      "first_line": "LIST OF FIGURES Figure 4.1 Layered architecture of the framework 8 Figure"
+    },
+    {
+      "page": 10,
+      "words": 140,
+      "images": 0,
+      "first_line": "LIST OF TABLES Table 2.1 Comparison of end-to-end proctoring systems 4 Table"
+    },
+    {
+      "page": 11,
+      "words": 92,
+      "images": 0,
+      "first_line": "ABBREVIATIONS AND SYMBOLS ASR Automatic speech recognition AUC Area under the receiver"
+    },
+    {
+      "page": 12,
+      "words": 548,
+      "images": 0,
+      "first_line": "CHAPTER 1 Introduction and Problem Definition 1.1 Background and Motivation Online and"
+    },
+    {
+      "page": 13,
+      "words": 360,
+      "images": 0,
+      "first_line": "objectives are: O1. Integrate face verification, gaze estimation, head-pose estimation, phone detection"
+    },
+    {
+      "page": 14,
+      "words": 561,
+      "images": 0,
+      "first_line": "CHAPTER 2 Literature Review and Research Gap 2.1 Review Method and Source"
+    },
+    {
+      "page": 15,
+      "words": 554,
+      "images": 0,
+      "first_line": "2.5 Audio and Speech Analysis Audio monitoring in proctoring ranges from simple"
+    },
+    {
+      "page": 16,
+      "words": 162,
+      "images": 0,
+      "first_line": "2.9 Research Gap The literature contains strong component methods and several end-to-end"
+    },
+    {
+      "page": 17,
+      "words": 402,
+      "images": 0,
+      "first_line": "CHAPTER 3 System Requirements and Analysis 3.1 Stakeholders and Primary Use Cases"
+    },
+    {
+      "page": 18,
+      "words": 181,
+      "images": 0,
+      "first_line": "3.6 Assumptions, Dependencies and Risks The design assumes a single, adequately lit"
+    },
+    {
+      "page": 19,
+      "words": 344,
+      "images": 1,
+      "first_line": "CHAPTER 4 Proposed System and Architecture 4.1 Design Goals and Architectural Principles"
+    },
+    {
+      "page": 20,
+      "words": 220,
+      "images": 1,
+      "first_line": "thread runs YOLO once per second. The audio thread maintains the microphone"
+    },
+    {
+      "page": 21,
+      "words": 426,
+      "images": 0,
+      "first_line": "4.6 Module Decomposition Table 4.1: Module inventory Module Responsibility Key output app.py"
+    },
+    {
+      "page": 22,
+      "words": 482,
+      "images": 0,
+      "first_line": "CHAPTER 5 Methodology and Technical Implementation 5.1 Development and Integration Methodology The"
+    },
+    {
+      "page": 23,
+      "words": 413,
+      "images": 1,
+      "first_line": "Figure 5.1: Iris normalisation used for gaze estimation r_x = 2.5 (x_i"
+    },
+    {
+      "page": 24,
+      "words": 619,
+      "images": 0,
+      "first_line": "5.5 Head-Pose Estimation Head pose is derived geometrically from landmarks rather than"
+    },
+    {
+      "page": 25,
+      "words": 437,
+      "images": 0,
+      "first_line": "Recognition depends on network access, the fallback is less accurate, and the"
+    },
+    {
+      "page": 26,
+      "words": 533,
+      "images": 0,
+      "first_line": "CHAPTER 6 Cheating-Risk Scoring and Avatar Feedback Mechanism 6.1 Rationale for Event-Based"
+    },
+    {
+      "page": 27,
+      "words": 533,
+      "images": 0,
+      "first_line": "group sum after it becomes inactive; this is why the score falls"
+    },
+    {
+      "page": 28,
+      "words": 402,
+      "images": 1,
+      "first_line": "immediate: a score of 20 enters alert, 50 enters warning and 80"
+    },
+    {
+      "page": 29,
+      "words": 407,
+      "images": 1,
+      "first_line": "distinguishable through the label, the message and the card tone even though"
+    },
+    {
+      "page": 30,
+      "words": 186,
+      "images": 0,
+      "first_line": "6.15 Why the Avatar Is Presentation-Only The avatar has no write access"
+    },
+    {
+      "page": 31,
+      "words": 260,
+      "images": 1,
+      "first_line": "CHAPTER 7 User Interface and System Workflow 7.1 Registration and Student Selection"
+    },
+    {
+      "page": 32,
+      "words": 510,
+      "images": 0,
+      "first_line": "7.4 Detection Tab Navigation and Results Panel Table 7.1: Detection tabs and"
+    },
+    {
+      "page": 33,
+      "words": 440,
+      "images": 0,
+      "first_line": "CHAPTER 8 Testing, Results and Performance Evaluation 8.1 Evaluation Objectives and Research"
+    },
+    {
+      "page": 34,
+      "words": 390,
+      "images": 0,
+      "first_line": "8.5 Synthetic Classifier Validation Before any human-labelled corpus existed, the gaze geometry"
+    },
+    {
+      "page": 35,
+      "words": 296,
+      "images": 1,
+      "first_line": "Figure 8.1: Raw and smoothed score trace for the controlled sequence All"
+    },
+    {
+      "page": 36,
+      "words": 296,
+      "images": 1,
+      "first_line": "8.8 System Performance and Ablation Two 60-second runs were recorded through the"
+    },
+    {
+      "page": 37,
+      "words": 122,
+      "images": 0,
+      "first_line": "Self-referential scoring validation. The rules were tested against their own specification, not"
+    },
+    {
+      "page": 38,
+      "words": 460,
+      "images": 0,
+      "first_line": "CHAPTER 9 Discussion, Limitations and Future Scope 9.1 Interpretation of Findings The"
+    },
+    {
+      "page": 39,
+      "words": 263,
+      "images": 0,
+      "first_line": "keeps no automatic retention schedule and has no authentication, so it is"
+    },
+    {
+      "page": 40,
+      "words": 263,
+      "images": 0,
+      "first_line": "CHAPTER 10 Conclusion 10.1 Summary of the Work This report documented the"
+    },
+    {
+      "page": 41,
+      "words": 433,
+      "images": 0,
+      "first_line": "REFERENCES All references were checked against a publisher, DOI or preprint record"
+    },
+    {
+      "page": 42,
+      "words": 196,
+      "images": 0,
+      "first_line": "APPENDIX A Configuration Reference A.1 Environment Variables All settings are read from"
+    },
+    {
+      "page": 43,
+      "words": 96,
+      "images": 0,
+      "first_line": "APPENDIX B API and Data Schema B.1 Status Payload /status returns one"
+    },
+    {
+      "page": 44,
+      "words": 306,
+      "images": 0,
+      "first_line": "APPENDIX C Evaluation Annotation Protocol C.1 Manifests The evaluation harness reads label"
+    },
+    {
+      "page": 45,
+      "words": 346,
+      "images": 0,
+      "first_line": "APPENDIX D Detector-Level Metrics Not Measured D.1 Scope and Rationale This appendix"
+    }
+  ]
+}

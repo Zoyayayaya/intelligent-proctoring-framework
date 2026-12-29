@@ -1,0 +1,17 @@
+{
+  "accuracy": 0.767857,
+  "confidence_threshold": 0.45,
+  "confidence_type": "YOLO class score; not a calibrated probability",
+  "f1": 0.704545,
+  "fn": 26,
+  "fp": 0,
+  "image_level_ap": 0.54386,
+  "metric_level": "image-level presence; no IoU, so not mAP",
+  "n_images": 112,
+  "precision": 1.0,
+  "recall": 0.54386,
+  "split": "test",
+  "status": "run",
+  "tn": 55,
+  "tp": 31
+}

@@ -1,0 +1,26 @@
+t,score_in,state,label,message,tone,message_revision
+1.0,90,critical,Please correct your behaviour,Repeated unusual activity has been noticed. Please follow the examination guidelines.,critical,1
+2.0,90,critical,Please correct your behaviour,Repeated unusual activity has been noticed. Please follow the examination guidelines.,critical,1
+3.0,90,critical,Please correct your behaviour,Repeated unusual activity has been noticed. Please follow the examination guidelines.,critical,1
+4.0,90,critical,Please correct your behaviour,Repeated unusual activity has been noticed. Please follow the examination guidelines.,critical,1
+5.0,90,critical,Please correct your behaviour,Repeated unusual activity has been noticed. Please follow the examination guidelines.,critical,1
+6.0,60,critical,Please correct your behaviour,Repeated unusual activity has been noticed. Please follow the examination guidelines.,critical,1
+7.0,60,critical,Please correct your behaviour,Repeated unusual activity has been noticed. Please follow the examination guidelines.,critical,1
+8.0,60,critical,Please correct your behaviour,Repeated unusual activity has been noticed. Please follow the examination guidelines.,critical,1
+9.0,60,warning,Please follow the guidelines,Please continue to follow the examination guidelines.,warning,2
+10.0,60,warning,Please follow the guidelines,Please continue to follow the examination guidelines.,warning,2
+11.0,10,warning,Please follow the guidelines,Please continue to follow the examination guidelines.,warning,2
+12.0,10,warning,Please follow the guidelines,Please continue to follow the examination guidelines.,warning,2
+13.0,10,warning,Please follow the guidelines,Please continue to follow the examination guidelines.,warning,2
+14.0,10,warning,Please follow the guidelines,Please continue to follow the examination guidelines.,warning,2
+15.0,10,warning,Please follow the guidelines,Please continue to follow the examination guidelines.,warning,2
+16.0,10,warning,Please follow the guidelines,Please continue to follow the examination guidelines.,warning,2
+17.0,10,warning,Please follow the guidelines,Please continue to follow the examination guidelines.,warning,2
+18.0,10,warning,Please follow the guidelines,Please continue to follow the examination guidelines.,warning,2
+19.0,10,warning,Please follow the guidelines,Please continue to follow the examination guidelines.,warning,2
+20.0,10,warning,Please follow the guidelines,Please continue to follow the examination guidelines.,warning,2
+21.0,10,neutral,All good,,neutral,3
+22.0,10,neutral,All good,,neutral,3
+23.0,10,neutral,All good,,neutral,3
+24.0,10,neutral,All good,,neutral,3
+25.0,10,neutral,All good,,neutral,3

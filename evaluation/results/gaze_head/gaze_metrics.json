@@ -1,0 +1,110 @@
+{
+  "confidence_type": "heuristic threshold-relative percentage, not a probability",
+  "labels": [
+    "looking_at_screen",
+    "looking_down",
+    "looking_left",
+    "looking_right",
+    "looking_up"
+  ],
+  "modality": "gaze",
+  "n_predictions": 506,
+  "n_scored": 506,
+  "report": {
+    "accuracy": 0.480237,
+    "accuracy_ci95": [
+      0.437018,
+      0.523754
+    ],
+    "confusion_matrix": [
+      [
+        101,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        35,
+        0,
+        67,
+        0,
+        0
+      ],
+      [
+        23,
+        0,
+        4,
+        75,
+        0
+      ],
+      [
+        97,
+        0,
+        0,
+        4,
+        0
+      ]
+    ],
+    "labels": [
+      "looking_at_screen",
+      "looking_down",
+      "looking_left",
+      "looking_right",
+      "looking_up"
+    ],
+    "macro": {
+      "f1": 0.409062,
+      "precision": 0.435347,
+      "recall": 0.478431
+    },
+    "n": 506,
+    "per_class": {
+      "looking_at_screen": {
+        "f1": 0.442013,
+        "precision": 0.283708,
+        "recall": 1.0,
+        "support": 101
+      },
+      "looking_down": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 100
+      },
+      "looking_left": {
+        "f1": 0.774566,
+        "precision": 0.943662,
+        "recall": 0.656863,
+        "support": 102
+      },
+      "looking_right": {
+        "f1": 0.828729,
+        "precision": 0.949367,
+        "recall": 0.735294,
+        "support": 102
+      },
+      "looking_up": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 101
+      }
+    },
+    "weighted": {
+      "f1": 0.411422,
+      "precision": 0.438228,
+      "recall": 0.480237
+    }
+  },
+  "roc_auc": "not computed: only hard labels and heuristic confidence are exposed",
+  "split": "test",
+  "status": "run"
+}

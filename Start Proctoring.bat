@@ -4,7 +4,9 @@ title Intelligent Proctoring - Server
 cd /d "%~dp0"
 
 set "PYTHON=%CD%\venv\Scripts\python.exe"
-set "APP_URL=http://localhost:5001/"
+if not exist "%PYTHON%" set "PYTHON=%~dp0..\Intelligent-Proctoring-Detection-Framework\venv\Scripts\python.exe"
+if not exist "%PYTHON%" for /f "delims=" %%P in ('where python 2^>nul') do if not defined PYTHON set "PYTHON=%%P"
+set "APP_URL=http://127.0.0.1:5001/"
 
 if not exist "%PYTHON%" (
     echo [ERROR] Python virtual environment not found:

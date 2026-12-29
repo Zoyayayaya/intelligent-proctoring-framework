@@ -7,8 +7,10 @@
 | 3 | Technical audit, equations, scoring example, avatar mapping | Complete: `goal3-audit.md` |
 | 4 | Evaluation plan, datasets, metrics, implementation requirements | Complete: `goal4-evaluation-plan.md` |
 | 5 | Visual specification and rendered A4 sample | Complete: `goal5-visual-spec.md`, `sample/visual-sample.pdf` |
-| 6 | Full report | **Blocked** — needs design approval and genuine labelled experimental results |
-| 7 | Final QA and editable/PDF report | **Blocked** — depends on Goal 6 |
+| 6a | Chapter 8 — Testing, Results and Performance Evaluation | Complete draft: `chapter8/chapter8-results.docx` and `.md` |
+| 6b | Full first draft, 10 chapters + front matter + references + appendices | Complete: `Intelligent-Proctoring-Technical-Report.docx` and `.pdf` |
+| 6 | Full report | **In progress** — first draft complete; placeholders listed in `OUTSTANDING.md` |
+| 7 | Final QA and editable/PDF report | **Blocked** — depends on identity details and labelled experiments |
 
 ## Approval gates
 
@@ -34,8 +36,13 @@
 
 ## What is deliberately absent
 
-No experimental accuracy, precision, recall, F1, AUC, mAP, latency or
-score-validation value appears in these documents. The only executed evidence
-is the 31-test unit suite (31/31 passing) and the syntax check. The dashboard
-measurements are layout measurements, not model performance. The sample
-screenshot is a labelled placeholder, not a real de-identified capture.
+Chapter 8 reports only measured values: the deterministic scoring and avatar
+checks, the runtime performance runs, the renderer measurement and the single
+feedback-latency sample. It does not report detector accuracy, because no
+labelled dataset exists. Every unmeasured metric is listed in Appendix D of the
+chapter with the input it requires.
+
+Elsewhere in the report, no accuracy, precision, recall, F1, AUC, mAP or WER
+value is claimed. The dashboard measurements are layout measurements, not model
+performance. The sample screenshot is a labelled placeholder, not a real
+de-identified capture.

@@ -1,0 +1,13 @@
+{
+  "artifacts": [
+    "results/scoring_traces.csv",
+    "results/scoring_checks.json",
+    "results/figures/scoring_progression.png",
+    "results/figures/scoring_progression.pdf"
+  ],
+  "checks_passed": 11,
+  "checks_total": 11,
+  "note": "Rule-conformance validation only; not cheating accuracy.",
+  "scenario_count": 13,
+  "status": "run"
+}

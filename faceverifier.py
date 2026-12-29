@@ -46,8 +46,14 @@ class FaceVerifier:
         self.registration_encoding_samples = max(1, int(registration_encoding_samples))
         # Backwards-compatible name used by the old registration loop.
         self.num_encoding_samples = self.registration_encoding_samples
-        self.live_samples_required = 10    # Number of samples required for live verification
-        self.consecutive_matches_required = 5  # Number of consecutive matches required
+        # Verification must be able to complete inside the app's 20 s window.
+        # At the 1.5 s verification cadence the dashboard allows ~13 checks;
+        # the previous 10 samples + 5 consecutive matches needed 15 and could
+        # therefore never finish, so identity was decided only by the timeout
+        # fallback. 3 + 2 completes after 5 checks (~7.5 s) while still
+        # requiring a repeated, consistent match against the 0.5 threshold.
+        self.live_samples_required = 3     # Number of samples required for live verification
+        self.consecutive_matches_required = 2  # Number of consecutive matches required
         self.verification_window = 30      # Time window for verification in seconds
         self.min_confidence_threshold = 0.5  # Minimum confidence for a match
         

@@ -1,0 +1,206 @@
+{
+  "pdf": "C:\\Users\\hp\\Desktop\\intelligent-proctoring-framework\\docs\\report\\Intelligent-Proctoring-Technical-Report.pdf",
+  "pages": 45,
+  "code_facts": {
+    "scoring_caps": {
+      "identity": 45.0,
+      "attention": 25.0,
+      "objects": 45.0,
+      "context": 30.0
+    },
+    "bands": [
+      [
+        20,
+        "Normal"
+      ],
+      [
+        40,
+        "Low"
+      ],
+      [
+        60,
+        "Moderate"
+      ],
+      [
+        80,
+        "High"
+      ],
+      [
+        101,
+        "Critical"
+      ]
+    ],
+    "avatar_enter": [
+      20.0,
+      50.0,
+      80.0
+    ],
+    "avatar_exit_alert": 17.0,
+    "avatar_cooldowns": [
+      3.0,
+      10.0,
+      10.0,
+      8.0
+    ],
+    "object_confidence": 0.45,
+    "object_input": 416,
+    "object_interval": 1.0,
+    "analysis_fps": 15.0,
+    "verify_interval": 1.5,
+    "stream_fps": 15.0
+  },
+  "checks": [
+    {
+      "check": "phone weight 45",
+      "kind": "required",
+      "pass": true,
+      "match": "45, attention 25, object"
+    },
+    {
+      "check": "gaze weight 15",
+      "kind": "required",
+      "pass": true,
+      "match": "Gaze away 15"
+    },
+    {
+      "check": "head weight 10",
+      "kind": "required",
+      "pass": true,
+      "match": "Head away 10"
+    },
+    {
+      "check": "multiple faces 30",
+      "kind": "required",
+      "pass": true,
+      "match": "Multiple faces face count > 1 angry state label Please make sure only the registered student is visible. 30"
+    },
+    {
+      "check": "identity gate 20 s",
+      "kind": "required",
+      "pass": true,
+      "match": "Verification Workflow 20"
+    },
+    {
+      "check": "attention cap 25",
+      "kind": "required",
+      "pass": true,
+      "match": "attention 25"
+    },
+    {
+      "check": "object confidence 0.45",
+      "kind": "required",
+      "pass": true,
+      "match": "0.45"
+    },
+    {
+      "check": "YOLO input 416",
+      "kind": "required",
+      "pass": true,
+      "match": "416"
+    },
+    {
+      "check": "analysis target 15 fps",
+      "kind": "required",
+      "pass": true,
+      "match": "15 fps"
+    },
+    {
+      "check": "verification cadence 1.5 s",
+      "kind": "required",
+      "pass": true,
+      "match": "1.5 s"
+    },
+    {
+      "check": "gaze floor x 0.30",
+      "kind": "required",
+      "pass": true,
+      "match": "0.30"
+    },
+    {
+      "check": "gaze floor y 0.45",
+      "kind": "required",
+      "pass": true,
+      "match": "0.45"
+    },
+    {
+      "check": "4-frame stability",
+      "kind": "required",
+      "pass": true,
+      "match": "four consecutive"
+    },
+    {
+      "check": "3 samples 2 consecutive",
+      "kind": "required",
+      "pass": true,
+      "match": "three similarities"
+    },
+    {
+      "check": "44 unit tests",
+      "kind": "required",
+      "pass": true,
+      "match": "44/44; and a synthetic landmark test"
+    },
+    {
+      "check": "YOLOv4-tiny",
+      "kind": "required",
+      "pass": true,
+      "match": "YOLOv4-tiny"
+    },
+    {
+      "check": "dlib 128-D",
+      "kind": "required",
+      "pass": true,
+      "match": "128-dimensional"
+    },
+    {
+      "check": "MediaPipe FaceMesh",
+      "kind": "required",
+      "pass": true,
+      "match": "FaceMesh"
+    },
+    {
+      "check": "old gaze floor 0.08 / 1.6 sigma",
+      "kind": "forbidden",
+      "pass": true,
+      "match": null
+    },
+    {
+      "check": "old gaze floor 0.10 / 1.1 sigma",
+      "kind": "forbidden",
+      "pass": true,
+      "match": null
+    },
+    {
+      "check": "old three-frame stability",
+      "kind": "forbidden",
+      "pass": true,
+      "match": null
+    },
+    {
+      "check": "old ten-sample verification",
+      "kind": "forbidden",
+      "pass": true,
+      "match": null
+    },
+    {
+      "check": "old five consecutive checks",
+      "kind": "forbidden",
+      "pass": true,
+      "match": null
+    },
+    {
+      "check": "old 31 tests",
+      "kind": "forbidden",
+      "pass": true,
+      "match": null
+    },
+    {
+      "check": "accuracy claimed for detectors",
+      "kind": "forbidden",
+      "pass": true,
+      "match": null
+    }
+  ],
+  "passed": 25,
+  "total": 25
+}

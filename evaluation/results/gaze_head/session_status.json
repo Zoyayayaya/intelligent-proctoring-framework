@@ -1,0 +1,324 @@
+{
+  "sessions": {
+    "gaze/p01/s1": {
+      "calibration_frames": 192,
+      "test_frames": 506
+    },
+    "head/p01/s1": {
+      "calibration_frames": 192,
+      "test_frames": 513
+    }
+  },
+  "split": "test",
+  "status": "run",
+  "summaries": {
+    "gaze": {
+      "accuracy": 0.480237,
+      "accuracy_ci95": [
+        0.437018,
+        0.523754
+      ],
+      "confusion_matrix": [
+        [
+          101,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          100,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          35,
+          0,
+          67,
+          0,
+          0
+        ],
+        [
+          23,
+          0,
+          4,
+          75,
+          0
+        ],
+        [
+          97,
+          0,
+          0,
+          4,
+          0
+        ]
+      ],
+      "labels": [
+        "looking_at_screen",
+        "looking_down",
+        "looking_left",
+        "looking_right",
+        "looking_up"
+      ],
+      "macro": {
+        "f1": 0.409062,
+        "precision": 0.435347,
+        "recall": 0.478431
+      },
+      "n": 506,
+      "per_class": {
+        "looking_at_screen": {
+          "f1": 0.442013,
+          "precision": 0.283708,
+          "recall": 1.0,
+          "support": 101
+        },
+        "looking_down": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 100
+        },
+        "looking_left": {
+          "f1": 0.774566,
+          "precision": 0.943662,
+          "recall": 0.656863,
+          "support": 102
+        },
+        "looking_right": {
+          "f1": 0.828729,
+          "precision": 0.949367,
+          "recall": 0.735294,
+          "support": 102
+        },
+        "looking_up": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 101
+        }
+      },
+      "weighted": {
+        "f1": 0.411422,
+        "precision": 0.438228,
+        "recall": 0.480237
+      }
+    },
+    "head": {
+      "accuracy": 0.19883,
+      "accuracy_ci95": [
+        0.166587,
+        0.235551
+      ],
+      "confusion_matrix": [
+        [
+          102,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          58,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          39,
+          6,
+          0
+        ],
+        [
+          3,
+          95,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0
+        ],
+        [
+          20,
+          22,
+          39,
+          0,
+          0,
+          0,
+          0,
+          8,
+          10,
+          3
+        ],
+        [
+          97,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        "head_straight",
+        "head_tilted_Left",
+        "head_tilted_right",
+        "looking_down",
+        "looking_left",
+        "looking_right",
+        "looking_up",
+        "slight_movement",
+        "slight_tilt_left",
+        "slight_tilt_right"
+      ],
+      "macro": {
+        "f1": 0.053403,
+        "precision": 0.036429,
+        "recall": 0.1
+      },
+      "n": 513,
+      "per_class": {
+        "head_straight": {
+          "f1": 0.534031,
+          "precision": 0.364286,
+          "recall": 1.0,
+          "support": 102
+        },
+        "head_tilted_Left": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "head_tilted_right": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "looking_down": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 103
+        },
+        "looking_left": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 102
+        },
+        "looking_right": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 102
+        },
+        "looking_up": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 104
+        },
+        "slight_movement": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "slight_tilt_left": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "slight_tilt_right": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        }
+      },
+      "weighted": {
+        "f1": 0.106182,
+        "precision": 0.072431,
+        "recall": 0.19883
+      }
+    }
+  }
+}

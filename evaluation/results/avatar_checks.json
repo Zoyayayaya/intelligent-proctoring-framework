@@ -1,0 +1,109 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "state_at_score_19",
+      "expected": "neutral",
+      "observed": "neutral",
+      "passed": true
+    },
+    {
+      "check": "state_at_score_20",
+      "expected": "alert",
+      "observed": "alert",
+      "passed": true
+    },
+    {
+      "check": "state_at_score_49",
+      "expected": "alert",
+      "observed": "alert",
+      "passed": true
+    },
+    {
+      "check": "state_at_score_50",
+      "expected": "warning",
+      "observed": "warning",
+      "passed": true
+    },
+    {
+      "check": "state_at_score_79",
+      "expected": "warning",
+      "observed": "warning",
+      "passed": true
+    },
+    {
+      "check": "state_at_score_80",
+      "expected": "critical",
+      "observed": "critical",
+      "passed": true
+    },
+    {
+      "check": "state_at_score_100",
+      "expected": "critical",
+      "observed": "critical",
+      "passed": true
+    },
+    {
+      "check": "phone_priority_over_multiple_attention",
+      "expected": "Please put your phone away.",
+      "observed": "Please put your phone away.",
+      "passed": true
+    },
+    {
+      "check": "multiple_attention_message",
+      "expected": "message mentions appropriate examination posture",
+      "observed": "Please maintain an appropriate examination posture and keep your attention on the screen.",
+      "passed": true
+    },
+    {
+      "check": "duplicate_message_not_spammed",
+      "expected": "same revision",
+      "observed": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "check": "warning_downgrade_requires_persistence",
+      "expected": "no immediate downgrade; 3 s persistence",
+      "observed": [
+        "warning",
+        "warning",
+        "warning",
+        "alert",
+        "alert"
+      ],
+      "passed": true
+    },
+    {
+      "check": "camera_off_is_monitoring_not_accusation",
+      "expected": "muted monitoring message",
+      "observed": {
+        "label": "Monitoring paused",
+        "message": "Monitoring paused \u2014 camera unavailable.",
+        "message_revision": 1,
+        "monitoring": true,
+        "state": "neutral",
+        "tone": "muted",
+        "updated_at": 1.0
+      },
+      "passed": true
+    },
+    {
+      "check": "pending_identity_is_monitoring",
+      "expected": "muted identity-check message",
+      "observed": {
+        "label": "Identity check",
+        "message": "Identity verification is in progress.",
+        "message_revision": 1,
+        "monitoring": true,
+        "state": "neutral",
+        "tone": "muted",
+        "updated_at": 1.0
+      },
+      "passed": true
+    }
+  ],
+  "status": "run"
+}

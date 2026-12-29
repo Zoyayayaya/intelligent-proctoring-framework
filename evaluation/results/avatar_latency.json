@@ -1,0 +1,16 @@
+{
+  "status": "run",
+  "measured_at": "2026-12-08",
+  "method": "In-app browser MutationObserver on #avatar-card data-state; three POST /tab_switch events at 250 ms intervals; wait 6 s.",
+  "start_state": "alert",
+  "event_start_performance_ms": 6200.1,
+  "first_state_change": {
+    "performance_ms": 8406.6,
+    "latency_ms": 2206.5,
+    "state": "warning",
+    "message": "Please continue to follow the examination guidelines."
+  },
+  "final_state": "warning",
+  "final_message": "Please continue to follow the examination guidelines.",
+  "note": "Single live sample; browser polling and the 1 s analysis update are included. Not a distribution or a deterrence claim."
+}

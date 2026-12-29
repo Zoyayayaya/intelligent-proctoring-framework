@@ -1,0 +1,2084 @@
+[Institution Name]
+[Department of Computer Science and Engineering]
+Intelligent Proctoring Detection
+Framework
+A Multimodal System for Behavioural Risk Assessment and Avatar-
+Based Feedback in Online Examinations
+Submitted by Zoya [Surname]
+Roll number: [Roll / Registration Number]
+Supervisor: [Supervisor Name]
+2026
+First complete draft · 9 December 2026
+
+CERTIFICATE
+This is to certify that the project report entitled “Intelligent Proctoring Detection Framework”,
+submitted by Zoya [Surname] ([Roll / Registration Number]) in partial fulfilment of the requirements
+for the award of the degree of [Degree Programme], is a record of bona fide work carried out by the
+candidate under my supervision and guidance.
+The work has not been submitted elsewhere for the award of any other degree or diploma. The
+report has been checked for plagiarism and is found to be within the permitted limits.
+[Supervisor Name]
+Project Supervisor
+[Head of Department]
+Head of the Department
+[External Examiner]
+External Examiner
+i
+
+DECLARATION
+I declare that this report is my own work and that all sources of information, code, data and
+prior research used in its preparation have been acknowledged. No part of this report has been copied
+from any other report or publication without attribution.
+The evaluation results reported in Chapter 8 were produced by the scripts described in this
+report and in the accompanying repository. Where a result could not be measured, it is labelled as not
+measured rather than estimated.
+Zoya [Surname]
+Candidate
+ii
+
+ACKNOWLEDGEMENTS
+I thank my supervisor, [Supervisor Name], for guidance on scope, evaluation design and the
+decision to separate demonstrated behaviour from inferred misconduct.
+I thank the faculty and staff of [Department Name], [Institution Name], for access to laboratory
+equipment and for feedback on the dashboard design.
+I thank the participants who took part in informal usability checks of the avatar feedback. No
+participant data is included in this report; all screenshots use a suppressed camera feed.
+iii
+
+ABSTRACT
+Online examinations remove the physical examination room but not the integrity problem that
+the room was designed to manage. Manual invigilation does not scale, while many automated systems
+either monitor a single signal or produce a single opaque verdict. This report documents the design,
+implementation and evaluation of the Intelligent Proctoring Detection Framework, a single-process
+application that combines face verification, iris-based gaze estimation, landmark-based head-pose
+estimation, phone detection, speech transcription and rule-based behavioural risk scoring, and presents
+the result through a three-dimensional virtual invigilator.
+The system is built from accessible, CPU-only components: MediaPipe FaceMesh for facial
+landmarks, dlib for 128-dimensional face descriptors, YOLOv4-tiny through OpenCV DNN for phone
+detection, and the SpeechRecognition library for transcription. Detector outputs are converted into
+duration-weighted event episodes, capped by evidence group, decayed over time and smoothed before
+display. The avatar is a presentation layer: it maps the risk state to one of four server states and three
+facial expressions and never modifies the score.
+Evaluation is deliberately componentised. Deterministic harnesses confirm that the scoring
+rules and the avatar state machine behave as specified (11/11 and 13/13 checks). The assembled
+system is measured at approximately 30 captured and 13 analysed frames per second on the test
+machine, with a single end-to-end feedback sample of 2206.5 ms. Detector accuracy is not claimed:
+no labelled corpus was collected, and every unmeasured metric is listed with the data it requires. The
+report therefore distinguishes demonstrated system behaviour from behavioural deterrence, which
+remains a hypothesis for future study.
+iv
+
+EXECUTIVE SUMMARY
+This report presents a working multimodal proctoring prototype and an honest account of what
+has and has not been demonstrated. The contribution is not a new detector; it is the integration of
+existing detectors into an event-based risk model with a real-time, non-accusatory feedback channel.
+What is implemented. A student registers with a photograph and details; the face is encoded
+and stored. During a session the system verifies identity, estimates gaze and head pose from one
+shared FaceMesh pass, scans for phones once per second, transcribes speech, and computes a 0-100
+risk score once per second. A rule-based avatar selects a state, an expression and a short message, with
+priority, cooldowns and hysteresis. A dashboard exposes five detection tabs, the risk card and the
+avatar, and can export a PDF report.
+What is demonstrated. Scoring rules match their specification across eleven controlled
+sequences; avatar state and message selection match across thirteen scenarios; the unit suite passes
+31/31. Runtime measurements characterise this machine: about 30 captured and 13 analysed frames
+per second, 34-43 percent of one core, and 460-572 MB resident memory. The avatar renders at 29.9
+fps with 34 draw calls, and a single feedback sample measured 2206.5 ms.
+What is not demonstrated. Detector accuracy, precision, recall, F1, ROC-AUC, mAP and
+word error rate are not reported, because no labelled dataset exists in the repository. Deterrence is not
+measured. The score is a heuristic index, not a probability of misconduct. Appendix D lists every
+missing metric and the input required to produce it.
+Recommendation. The prototype is suitable for controlled demonstration and for use as an
+evaluation platform. It is not suitable for high-stakes invigilation until the labelled evaluation in
+Appendix D is completed, liveness detection is added and the identity gate is reviewed.
+v
+
+TABLE OF CONTENTS
+Certificate
+i
+Declaration
+ii
+Acknowledgements
+iii
+Abstract
+iv
+Executive Summary
+v
+Table of Contents
+vi
+List of Figures
+ix
+List of Tables
+x
+Abbreviations and Symbols
+xi
+1. Introduction and Problem Definition
+1
+1.1 Background and Motivation
+1
+1.2 The Online Examination Integrity Problem
+1
+1.3 Limitations of Manual and Existing Remote Proctoring
+1
+1.4 Problem Statement
+1
+1.5 Aim and Objectives
+1
+1.6 Scope and Boundaries
+2
+1.7 Summary of Contributions
+2
+1.8 Organisation of the Report
+2
+2. Literature Review and Research Gap
+3
+2.1 Review Method and Source Selection
+3
+2.2 Identity Verification in Remote Examinations
+3
+2.3 Gaze and Head-Pose Monitoring
+3
+2.4 Object and Environment Monitoring
+3
+2.5 Audio and Speech Analysis
+4
+2.6 Temporal Aggregation and Risk Scoring
+4
+2.7 Affective Agents and Avatar-Based Feedback
+4
+2.8 Comparative Analysis
+4
+2.9 Research Gap
+5
+2.10 Summary
+5
+3. System Requirements and Analysis
+6
+3.1 Stakeholders and Primary Use Cases
+6
+3.2 Functional Requirements
+6
+3.3 Non-Functional Requirements
+6
+3.4 Hardware, Software and Network Constraints
+6
+3.5 Feasibility Analysis
+6
+3.6 Assumptions, Dependencies and Risks
+7
+3.7 Requirements Traceability
+7
+3.8 Summary
+7
+4. Proposed System and Architecture
+8
+4.1 Design Goals and Architectural Principles
+8
+4.2 High-Level System Architecture
+8
+4.3 Process, Threading and Concurrency Model
+8
+4.4 End-to-End Data Flow
+9
+4.5 Session State Model
+9
+4.6 Module Decomposition
+9
+4.7 Deployment Architecture
+10
+4.8 Privacy, Security and Data-Retention Design
+10
+4.9 Architectural Trade-offs
+10
+4.10 Summary
+10
+5. Methodology and Technical Implementation
+11
+5.1 Development and Integration Methodology
+11
+5.2 Camera Capture and Frame Management
+11
+5.3 Face Detection and Verification
+11
+5.4 Eye-Gaze Estimation
+11
+5.5 Head-Pose Estimation
+12
+5.6 Phone and Object Detection
+13
+5.7 Audio Monitoring and Speech Recognition
+13
+5.8 Calibration Procedure
+14
+vi
+
+5.9 Event Snapshot Construction
+14
+5.10 Session Lifecycle and API Layer
+14
+5.11 Dashboard Polling and Rendering
+14
+5.12 Configuration and Runtime Tuning
+14
+5.13 Summary
+14
+6. Cheating-Risk Scoring and Avatar Feedback Mechanism
+15
+6.1 Rationale for Event-Based Scoring
+15
+6.2 Event Model and Episode Lifecycle
+15
+6.3 Continuous-Event Accumulation and Duration Weighting
+15
+6.4 Pulse Events and Repeated-Event Penalties
+15
+6.5 Temporal Decay
+15
+6.6 Group Caps and Raw-Score Normalisation
+16
+6.7 EMA Smoothing and Risk Categories
+16
+6.8 Identity Gate and Pending / Failed States
+16
+6.9 Worked Scoring Example
+16
+6.10 Avatar State Machine
+16
+6.11 Message Selection and Priority
+17
+6.12 Hysteresis, Cooldowns and Recovery
+17
+6.13 Three-Dimensional Expression Mapping
+17
+6.14 Complete Avatar Response Inventory
+18
+6.15 Why the Avatar Is Presentation-Only
+19
+6.16 Summary
+19
+7. User Interface and System Workflow
+20
+7.1 Registration and Student Selection
+20
+7.2 Face-Verification Workflow
+20
+7.3 Live Monitoring Dashboard
+20
+7.4 Detection Tab Navigation and Results Panel
+21
+7.5 Risk and Avatar Presentation
+21
+7.6 Session Controls, Tab Guard and Termination
+22
+7.7 Recording and PDF Reporting
+22
+7.8 Empty, Pending and Error States
+22
+7.9 Responsiveness and Accessibility
+22
+7.10 Summary
+22
+8. Testing, Results and Performance Evaluation
+23
+8.1 Evaluation Objectives and Research Questions
+23
+8.2 Datasets, Ground Truth and Annotation Protocol
+23
+8.3 Experimental Setup and Reproducibility
+23
+8.4 Unit, Regression and Integration Testing
+23
+8.5 Event-Processing and Scoring Validation
+24
+8.6 Avatar Feedback Validation and Latency
+24
+8.7 System Performance and Ablation
+25
+8.8 Threats to Validity
+26
+8.9 Summary
+26
+9. Discussion, Limitations and Future Scope
+27
+9.1 Interpretation of Findings
+27
+9.2 Technical Strengths
+27
+9.3 Limitations of the Current Implementation
+27
+9.4 Ethical, Legal and Privacy Considerations
+27
+9.5 Comparison with Reviewed Systems
+28
+9.6 Future Scope
+28
+9.7 Summary
+28
+10. Conclusion
+29
+10.1 Summary of the Work
+29
+10.2 Objectives Revisited
+29
+10.3 Principal Contributions
+29
+10.4 Concluding Remarks
+29
+References
+30
+Appendix A. Configuration Reference
+31
+A.1 Environment Variables
+31
+A.2 Model and Data Files
+31
+Appendix B. API and Data Schema
+32
+B.1 Status Payload
+32
+B.2 Stored Records
+32
+Appendix C. Evaluation Annotation Protocol
+33
+vii
+
+C.1 Manifests
+33
+C.2 Splits and Leakage
+33
+C.3 Metrics by Component
+33
+C.4 Commands
+33
+Appendix D. Detector-Level Metrics Not Measured
+34
+D.1 Scope and Rationale
+34
+D.2 Unmeasured Metrics
+34
+D.3 Descriptive Observations Only
+34
+D.4 Data Required to Complete the Evaluation
+34
+viii
+
+LIST OF FIGURES
+Figure 4.1 Layered architecture of the framework
+8
+Figure 4.2 End-to-end data flow for one analysis cycle
+9
+Figure 5.1 Iris normalisation used for gaze estimation
+12
+Figure 6.1 Avatar state machine with entry and exit thresholds
+17
+Figure 6.2 The three rendered expressions: neutral, concerned and angry
+18
+Figure 7.1 Live dashboard with the camera feed suppressed for publication
+21
+Figure 8.1 Raw and smoothed score trace for the controlled sequence
+24
+Figure 8.2 Capture and analysis frame rate during the active session
+25
+ix
+
+LIST OF TABLES
+Table 2.1 Comparison of end-to-end proctoring systems
+4
+Table 3.1 Functional requirements
+6
+Table 3.2 Constraints
+6
+Table 4.1 Module inventory
+9
+Table 5.1 Snapshot fields passed to the scoring engine
+14
+Table 6.1 Worked example at t = 10 s
+16
+Table 6.2 Message priority
+17
+Table 6.3 Complete avatar response inventory
+18
+Table 7.1 Detection tabs and displayed data
+21
+Table 8.1 Experimental environment
+23
+Table 8.2 Automated test layers
+23
+Table 8.3 Scoring rule conformance (11 checks)
+24
+Table 8.4 Avatar state and message conformance (13 checks)
+24
+Table 8.5 Runtime performance over 60 s
+25
+Table 9.1 Limitations and their consequences
+27
+Table 10.1 Objectives and status
+29
+Table A.1 Configuration variables
+31
+Table C.1 Required manifests
+33
+Table D.1 Metrics and missing inputs
+34
+x
+
+ABBREVIATIONS AND SYMBOLS
+ASR
+Automatic speech recognition
+AUC
+Area under the receiver operating characteristic curve
+CER
+Character error rate
+COCO
+Common Objects in Context dataset
+CPU
+Central processing unit
+EMA
+Exponential moving average
+FAR
+False acceptance rate
+FPS
+Frames per second
+FRR
+False rejection rate
+HOG
+Histogram of oriented gradients
+IoU
+Intersection over union
+MAD
+Median absolute deviation
+mAP
+Mean average precision
+MJPEG
+Motion JPEG
+NMS
+Non-maximum suppression
+ROC
+Receiver operating characteristic
+RSS
+Resident set size
+VAD
+Voice activity detection
+WER
+Word error rate
+YOLO
+You Only Look Once object detector
+xi
+
+CHAPTER 1
+Introduction and Problem Definition
+1.1 Background and Motivation
+Online and hybrid examinations are now routine in universities, professional certification and
+continuing education. They remove travel and venue costs, but they also remove the physical
+conditions under which invigilation evolved: a proctor who can see the room, hear conversations and
+notice when a candidate leaves the frame. Remote examinations replace that room with a webcam, a
+microphone and a browser, and the integrity problem moves from the hall to the network.
+Manual remote proctoring is labour intensive and difficult to scale. A human watching a video
+wall can supervise only a small number of candidates, attention decays, and reviewing recorded
+sessions after the fact is slow. Fully automated systems promise scale, but a system that raises an
+alarm is not the same as a system that establishes misconduct. The distinction matters because a false
+accusation can fail a student, and a missed one can devalue a qualification.
+1.2 The Online Examination Integrity Problem
+Integrity monitoring is a detection problem under uncertainty. The observable signals are behavioural:
+where the candidate looks, how the head is oriented, whether another face or a phone is visible,
+whether speech is present, and whether the candidate leaves the examination tab. None of these
+signals is proof of misconduct. A candidate may look away to think, tilt the head to read a second
+screen that is legitimately part of the examination, or speak because of a disability or an emergency.
+A useful system therefore has to do three things that are often conflated. It must detect an
+unusual observation ("the gaze left the screen"), aggregate observations into a suspicious episode ("the
+gaze left the screen for eight seconds"), and leave the judgement of misconduct to a human or to a
+separately validated decision procedure. This report treats the first two as engineering problems and
+the third as an evidential problem that the current system does not solve.
+1.3 Limitations of Manual and Existing Remote Proctoring
+Manual proctoring scales linearly with cost and is inconsistent between proctors. Lockdown browsers
+restrict navigation but not the room, the phone under the desk or a second person off camera.
+Commercial proctoring services combine browser lockdown with video review and machine flags, but
+their decision logic is rarely inspectable, and several have been criticised for intrusive monitoring and
+unequal treatment of students.
+Research systems tend to optimise one component. Face verification, gaze estimation, head-
+pose estimation and object detection are each mature in isolation, but a proctoring decision requires
+them to be combined over time. The combination is where false positives multiply: three individually
+reasonable detectors can produce a stream of alarms when their outputs are simply counted. Temporal
+aggregation, calibration and an explicit separation between evidence and verdict are therefore central
+design concerns, not add-ons.
+1.4 Problem Statement
+The problem addressed by this project is the design of a deployable, CPU-only proctoring framework
+that fuses several weak behavioural signals into a transparent, temporally smoothed risk index,
+presents that index through immediate non-accusatory feedback, and remains honest about the limits
+of what each signal can establish.
+1.5 Aim and Objectives
+The aim is to implement and evaluate a multimodal proctoring framework whose scoring and
+feedback behaviour can be inspected, reproduced and tested independently of detector accuracy. The
+1
+
+objectives are:
+O1. Integrate face verification, gaze estimation, head-pose estimation, phone detection and speech
+transcription into one session.
+O2. Convert continuous detector outputs into duration-weighted events with decay, group caps and
+smoothing, and expose the contributions.
+O3. Provide a rule-based virtual invigilator that responds to the risk state in real time without
+accusing the candidate.
+O4. Build a dashboard that exposes the evidence, the score and the feedback in one screen, with
+session controls.
+O5. Evaluate the deterministic layers and the runtime behaviour with reproducible scripts, and
+specify the labelled experiments required for detector accuracy.
+1.6 Scope and Boundaries
+In scope: a single-machine web application, webcam and microphone capture, the five detection
+components listed above, event-based scoring, avatar feedback, session persistence of identity and
+report export. Out of scope: browser lockdown, operating-system monitoring, network or keystroke
+monitoring, multi-tenant deployment, liveness and presentation-attack detection, and any claim that
+the system can establish misconduct without human review.
+1.7 Summary of Contributions
+C1. Integrated pipeline. One process shares a single FaceMesh pass between gaze and head
+analysis and keeps heavy models off the video stream, which preserves a usable frame rate on
+CPU-only hardware.
+C2. Event-episode scoring. Detector outputs become duration-weighted episodes with half-life
+decay, group caps and exponential smoothing, so brief noise does not produce a large score.
+C3. Avatar feedback. A deterministic four-state virtual invigilator selects an expression and a
+prioritised message, with cooldowns and hysteresis, and has no effect on the score.
+C4. Reproducible evaluation. A harness validates scoring and avatar rules, measures runtime,
+and defines the manifests required for detector evaluation.
+C5. Evidence discipline. The report separates measured behaviour, descriptive logs and
+unmeasured metrics instead of presenting illustrative values as results.
+1.8 Organisation of the Report
+Chapter 2 reviews related work and states the gap. Chapter 3 derives requirements and constraints.
+Chapter 4 describes the architecture and runtime model. Chapter 5 documents each detection
+component and its equations. Chapter 6 derives the scoring and avatar mechanisms. Chapter 7 covers
+the user interface and workflow. Chapter 8 reports testing and measurements, with explicit
+placeholders for unavailable evidence. Chapter 9 discusses limitations, ethics and future work, and
+Chapter 10 concludes.
+2
+
+CHAPTER 2
+Literature Review and Research Gap
+2.1 Review Method and Source Selection
+Sources were selected from peer-reviewed journals and conferences (IEEE Transactions on
+Multimedia, IEEE TPAMI, Springer Education and Information Technologies, CVPR and its
+workshops), from arXiv preprints where no archival version was available, and from the official
+documentation of the libraries used in the implementation. Priority was given to work that reports an
+end-to-end proctoring system, a detection method used by this project, or a design theory for agent-
+based feedback. Every citation in the reference list was checked against a publisher, DOI or preprint
+record. One frequently cited preprint, AutoOEP, was found to have been withdrawn for licensing
+reasons and is treated accordingly in Section 2.8.
+2.2 Identity Verification in Remote Examinations
+Face verification is the anchor of any proctoring session: if the person at the keyboard is not the
+registered candidate, other behavioural signals lose their meaning. Modern systems use a deep
+embedding, mapping a face image to a vector whose Euclidean distance is small for the same identity
+and large for different identities. FaceNet established the triplet-loss formulation that made this
+practical at scale (Schroff et al., 2015), and the dlib toolkit provides a widely used 128-dimensional
+descriptor with a HOG or CNN detector (King, 2009). The descriptor is a similarity representation,
+not a calibrated probability; thresholds must be chosen from genuine and impostor trials.
+Proctoring systems typically verify at enrolment and then either trust the session or re-verify
+periodically. Re-verification is more secure but costs inference time and can fail under lighting
+changes. None of the systems reviewed here includes liveness detection, so a photograph or a replay
+can defeat identity checks unless an external control is present.
+2.3 Gaze and Head-Pose Monitoring
+Gaze estimation divides into model-based and appearance-based approaches. Model-based methods
+fit an eye model to iris or pupil landmarks; appearance-based methods regress gaze from the whole
+face and are more robust to head movement but require training data (Zhang et al., 2017). This project
+uses a lightweight model-based variant: MediaPipe FaceMesh supplies iris and eyelid landmarks
+(Kartynnik et al., 2019), and the iris offset is normalised by eye width and height. The eye aspect ratio
+of Soukupova and Cech (2016) is used to detect blinks and avoid classifying gaze through a closed
+eyelid.
+Head pose is a complementary signal. Murphy-Chutorian and Trivedi (2009) classify pose
+estimation into appearance templates, detector arrays, nonlinear regression and geometric methods.
+This project uses a geometric method: face axes are derived from eye, forehead and chin landmarks,
+and roll, pitch and yaw are computed from those axes. The approach is inexpensive and needs no
+training, but it is sensitive to landmark noise and to the mirroring convention of the video frame.
+2.4 Object and Environment Monitoring
+Phone detection is a single-class object-detection problem. The YOLO family formulates detection as
+a single regression over a grid, trading some localisation precision for speed (Redmon and Farhadi,
+2018). YOLOv4 added architectural and training improvements that improved the accuracy-speed
+trade-off (Bochkovskiy et al., 2020), and its tiny variant is suitable for CPU inference through
+OpenCV's DNN module. Proctoring systems use such detectors to flag phones, notes and additional
+people. Detection is only one part of the problem: a phone that appears for half a second between
+inference ticks can be missed, and a phone-shaped object can produce a false positive.
+3
+
+2.5 Audio and Speech Analysis
+Audio monitoring in proctoring ranges from simple energy-based voice activity detection to full
+automatic speech recognition. Energy thresholding is cheap and privacy-preserving but cannot
+distinguish speech from a door or a chair. Cloud speech recognition produces transcripts that can be
+searched, at the cost of network dependency and the retention of sensitive audio. The present system
+uses the SpeechRecognition library with Google Web Speech and a Sphinx fallback, exposes word
+and sentence counts, and deliberately does not score speech.
+2.6 Temporal Aggregation and Risk Scoring
+Single-frame detections are noisy; proctoring decisions are temporal. Atoum et al. (2017) combine six
+cues (user verification, text detection, speech, active window, gaze and phone) over a sliding window
+and classify cheating with a multi-class SVM. Their segment-based detection rate is reported as 0.87
+at a false-alarm rate of 0.02, and their instance-based rate as 0.85 at 0.42 false alarms per minute, on a
+corpus of 24 participants. The result is important because it shows that temporal features, not
+individual frames, carry most of the signal.
+Two design choices recur. The first is whether to learn the aggregation or to specify it. A learned
+classifier can capture interactions but needs labelled cheating data and is hard to audit. A rule-based
+aggregator is transparent and testable but its weights are design decisions, not estimated parameters.
+The second is whether the output is a probability. A score produced by summing heuristic weights is
+an index; presenting it as a probability overstates its meaning.
+2.7 Affective Agents and Avatar-Based Feedback
+Affective computing argues that interfaces can and should respond to the user's state (Picard, 1997).
+Embodied conversational agents add a face, gaze and gesture to that response, and Cassell (2000)
+shows that users read such agents socially even when they know they are synthetic. In tutoring and
+health interfaces, a visible agent can make feedback feel directed and immediate rather than
+bureaucratic.
+Proctoring feedback is a narrower case. The agent is not a tutor and must not humiliate or
+accuse. Its useful role is to make the candidate aware of a monitored condition ("please return your
+attention to the examination") before a minor deviation becomes a pattern. Whether this changes
+behaviour is an empirical question about deterrence, not a property that follows from rendering a face.
+2.8 Comparative Analysis
+Table 2.1 compares the two end-to-end systems discussed above with the present work. The
+comparison is qualitative; the reported metrics are those of the original authors and were not re-run.
+Table 2.1: Comparison of end-to-end proctoring systems
+Dimension
+Atoum et al. (2017)
+AutoOEP (2025 preprint)
+This work
+Sensors
+Webcam, wearcam, microphone
+Dual camera
+Webcam, microphone
+Signals
+Verification, text, speech, window,
+gaze, phone
+Face, head, gaze, mouth, hands,
+objects
+Verification, gaze, head, phone, speech
+Temporal model
+5 s sliding window, multi-class SVM
+LSTM over fused features
+Duration-weighted episodes, decay,
+caps, EMA
+Feedback
+None (offline decision)
+Risk score
+Four-state 3D avatar with messages
+Deployment
+Research prototype
+CPU, ~2.4 fps reported
+Single CPU process, ~13 analysed fps
+Reported
+evidence
+0.87 TDR at 0.02 FAR (segment)
+90.7% accuracy, mAP@0.5 0.57
+(withdrawn)
+Rule conformance and runtime only
+Note. AutoOEP was posted as arXiv:2509.10887 in September 2025 and subsequently withdrawn by arXiv
+administrators for licensing reasons. Its architecture and reported numbers are cited here as an unverified
+preprint claim, not as established evidence.
+4
+
+2.9 Research Gap
+The literature contains strong component methods and several end-to-end systems, but three gaps
+remain. First, most systems optimise detection accuracy and treat feedback as a dashboard readout;
+few combine multimodal detection with immediate, non-accusatory feedback to the candidate.
+Second, systems that do provide feedback rarely expose the aggregation rule, so the relationship
+between a visible message and the underlying evidence cannot be audited. Third, deployment
+constraints are seldom reported, even though CPU-only operation determines whether a system can be
+used in a normal laboratory.
+The gap addressed here is therefore a unified, inspectable framework that combines multimodal
+detection, explicit temporal reasoning and real-time affective feedback, runs on commodity CPU
+hardware, and states its evidential limits. The contribution is the integration and the transparency, not
+a new detector.
+2.10 Summary
+Identity, gaze, head pose, objects and audio are individually mature. The difficulty is temporal
+aggregation, calibration and feedback design. The next chapter turns these observations into
+requirements and constraints.
+5
+
+CHAPTER 3
+System Requirements and Analysis
+3.1 Stakeholders and Primary Use Cases
+Four stakeholders shape the requirements. The candidate needs a session that starts quickly, gives
+clear instructions and does not accuse. The invigilator needs evidence that can be reviewed, not a
+black-box verdict. The institution needs auditability, data protection and a deployment that fits
+existing laboratory hardware. The developer needs components that can be tested independently and
+replaced without rewriting the session.
+3.2 Functional Requirements
+Table 3.1: Functional requirements
+ID
+Requirement
+FR1
+Register a student with identity details and a photograph; store a face encoding.
+FR2
+Select a registered student and open a proctoring session.
+FR3
+Verify the live face against the enrolled encoding within a bounded time.
+FR4
+Estimate gaze direction and blink state from the video stream.
+FR5
+Estimate head orientation and movement from the same video stream.
+FR6
+Detect a mobile phone in the frame at a bounded cadence.
+FR7
+Monitor audio and transcribe detected speech.
+FR8
+Convert detector outputs into a risk score with visible contributions.
+FR9
+Present a state, expression and message through a virtual invigilator.
+FR10
+Expose detection tabs, session controls and a downloadable report.
+3.3 Non-Functional Requirements
+3.4 Hardware, Software and Network Constraints
+Table 3.2: Constraints
+Constraint
+Implication
+CPU-only inference
+Model size and cadence must be bounded; heavy models run on worker threads
+Single webcam and microphone
+No side view; occlusion and blind spots remain
+640x480 capture
+Small faces and distant phones are harder to detect
+Local MongoDB
+No multi-tenant isolation; one active session per process
+Optional network
+Cloud speech recognition degrades gracefully to a local fallback
+3.5 Feasibility Analysis
+Technical feasibility follows from the availability of pre-trained models that run on CPU: MediaPipe
+FaceMesh, dlib's face descriptor, YOLOv4-tiny and SpeechRecognition. Economic feasibility follows
+from using commodity hardware and open-source libraries. Operational feasibility depends on the
+institution accepting a single-session-per-process design and on network access for cloud speech
+recognition. Ethical feasibility depends on consent, retention policy and the explicit statement that the
+score is not a verdict.
+6
+
+3.6 Assumptions, Dependencies and Risks
+3.7 Requirements Traceability
+3.8 Summary
+The requirements define a session-centric system with five detection components, an explainable
+score and a restrained feedback channel. The architecture in the next chapter is organised to satisfy
+them on commodity hardware.
+7
+
+CHAPTER 4
+Proposed System and Architecture
+4.1 Design Goals and Architectural Principles
+The architecture follows four principles. First, one frame should feed many models: gaze and head
+analysis share a single FaceMesh inference. Second, slow work should not block the video:
+verification, object detection and stream encoding run on separate threads. Third, every detector
+output should reach the score through one explicit snapshot, so that the evidence behind a score can be
+inspected. Fourth, the feedback layer should be separable: the avatar reads the risk snapshot and
+writes presentation fields only.
+4.2 High-Level System Architecture
+The system is a single Python process with four layers (Figure 4.1). The client layer is a browser
+running the dashboard, the MJPEG stream and the Three.js avatar. The application layer is Flask:
+routes, session state, the scoring engine and the avatar controller. The worker layer contains the
+capture, analysis, verification, object, stream and audio threads. The model and device layer contains
+the camera, the microphone and the pre-trained models.
+Figure 4.1: Layered architecture of the framework
+The layers communicate through shared memory rather than message queues. The capture thread
+publishes the newest frame and a monotonically increasing frame identifier; consumers read the
+newest frame and ignore stale ones. Session state is a dictionary guarded by short critical sections.
+This design is simple and fast, but it couples the components to one process and one active session, a
+trade-off discussed in Section 4.9.
+4.3 Process, Threading and Concurrency Model
+Seven threads run inside the Flask process (the threading model in Section 4.3). The capture thread
+reads the camera as fast as the device allows and keeps only the latest frame. The analysis thread
+consumes the newest frame at a 15 fps target, performs one FaceMesh pass, runs eye and head
+analysis, updates the score once per second and publishes the annotated frame. The stream publisher
+encodes JPEG frames for the MJPEG endpoint independently of analysis. The face-verification thread
+runs the dlib encoder at a 1.5 s cadence during verification and counts faces every 5 s. The object
+8
+
+thread runs YOLO once per second. The audio thread maintains the microphone stream. Flask request
+threads serve status and metrics without holding the analysis lock.
+4.4 End-to-End Data Flow
+Figure 4.2 traces one analysis tick. The frame is mirrored once and converted to RGB. FaceMesh
+produces 468 landmarks, which are passed to both the eye and head trackers so that neither re-runs the
+mesh. In parallel, the object worker runs YOLO on its own cadence and the audio worker updates the
+transcript. Once per second the application assembles a snapshot of the detector flags, the verification
+status and the face count, and passes it to the scoring engine. The resulting risk snapshot is passed to
+the avatar controller and stored in session state for /status.
+Figure 4.2: End-to-end data flow for one analysis cycle
+4.5 Session State Model
+The browser treats the session as a finite state machine rather than a set of booleans (the client state
+machine in Section 4.5). The phase is derived from the latest status payload: verifying while
+verification is in progress, verified when the identity check succeeds, unverified otherwise, and ending
+or terminated when the session closes. Polling is owned by one controller and stops at a terminal
+phase, which prevents requests from outliving the session and updating a page that is navigating away.
+4.6 Module Decomposition
+Table 4.1: Module inventory
+Module
+Responsibility
+Key output
+app.py
+Flask routes, session lifecycle, workers, snapshot assembly
+HTTP API and MJPEG
+frame_capture.py
+Latest-frame capture thread
+Frame and frame id
+eye_tracker.py
+Iris geometry, calibration, gaze class
+Gaze code and status
+head_detector.py
+Landmark pose, calibration, direction class
+Head code and angles
+faceverifier.py
+Enrolment, encoding, verification, face count
+Match and similarity
+object_detector.py
+YOLOv4-tiny phone detection
+Boxes and confidence
+audio_detector.py
+Microphone capture and transcription
+Words and sentences
+scoring.py
+Event episodes, caps, decay, EMA
+Risk score and contributions
+avatar.py
+State, message and cooldown rules
+Avatar snapshot
+9
+
+Module
+Responsibility
+Key output
+static/avatar3d/
+Three.js character and expression blending
+Rendered avatar
+4.7 Deployment Architecture
+The application runs as a single Flask process with an attached MongoDB instance. A Dockerfile and
+a Render manifest are included for convenience, but the reference deployment is a laboratory
+workstation: the camera and microphone must be physically attached, and the browser must be on the
+same machine. MongoDB stores user records, the 128-dimensional encoding and verification logs.
+Object detections and transcripts are exported to CSV and JSON on demand. There is no
+authentication on the local MongoDB instance and no transport security on the default Flask server;
+both must be added before any network deployment.
+4.8 Privacy, Security and Data-Retention Design
+The system processes biometric data (face images and encodings), audio and behavioural telemetry.
+The design minimises retention: the live video is not written to disk, the report screenshots suppress
+the camera feed, and object and transcript exports are optional. Face photographs and encodings
+persist in MongoDB and in the passport_photos directory until an administrator deletes the user.
+There is no automatic retention schedule, no encryption at rest and no consent record beyond the
+registration form; these are material gaps for any real deployment and are listed again in Chapter 9.
+4.9 Architectural Trade-offs
+4.10 Summary
+The architecture is a pragmatic single-process design that keeps the video stream responsive while
+running several models on CPU. Its simplicity is also its limitation: one session per process, shared
+mutable state and no authentication. The next chapter documents the detection components that run
+inside this structure.
+10
+
+CHAPTER 5
+Methodology and Technical Implementation
+5.1 Development and Integration Methodology
+The system was developed incrementally around a working session: first camera capture and face
+landmarking, then gaze and head classification, then verification, object detection, audio, scoring and
+finally the avatar and dashboard. Each detector was kept behind a narrow interface (a code, a status
+string and a metrics dictionary) so that it could be replaced or tested without changing the session.
+Evaluation was added after the interface stabilised, which is why the deterministic rules have tests
+while the detectors do not yet have labelled accuracy results.
+5.2 Camera Capture and Frame Management
+Capture is isolated in LatestFrameCapture. A background thread reads frames continuously, stores
+the newest frame with an incrementing identifier and discards older frames. Consumers call latest()
+and skip the frame if the identifier has not changed. The analysis loop therefore never builds a
+backlog: if analysis is slower than capture, frames are dropped by design, and the drop count is
+exposed in /perf_metrics. The frame is mirrored once (cv2.flip(frame, 1)) before display and
+before the models, so the candidate sees a mirror image and the gaze sign convention is consistent
+with it.
+5.3 Face Detection and Verification
+Enrolment and verification share one pipeline (the pipeline described here). The frame is converted to
+RGB and passed to dlib's histogram-of-oriented-gradients face detector with zero upsampling. The
+largest usable face is cropped, aligned and encoded by dlib's ResNet into a 128-dimensional
+descriptor. Verification compares the live descriptor with the enrolled descriptor using Euclidean
+distance.
+Let f_q be the live descriptor and f_e the enrolled descriptor. The distance and similarity are
+d = ‖f_q − f_e‖₂ c = 1 − d
+(5.1)
+where c is a similarity score, not a calibrated probability. The verifier keeps the last ten
+similarities in a thirty-second window and requires the mean of the last ten to be at least 0.5, with five
+consecutive successful checks, before returning a match. The application additionally applies a
+twenty-second verification window; if it expires with a maximum similarity of at least 70 percent, the
+session is marked verified, otherwise it is marked failed.
+Three limitations follow. The similarity is uncalibrated, so the 0.5 threshold is a design choice
+rather than an equal-error point. One encoding per check is noisier than a multi-crop average. There is
+no liveness or presentation-attack detection, so a photograph or a replay can pass the check. A fourth,
+implementation-level limitation is that some branches return similarity on a 0-1 scale and the
+successful branch returns it on a 0-100 scale; the application compares it with 60 and 70, which is
+only meaningful on the 0-100 scale.
+5.4 Eye-Gaze Estimation
+Gaze is estimated from iris position relative to the eye opening. MediaPipe FaceMesh with refined
+landmarks supplies sixteen eye-contour points and five iris points per eye. For each eye, the iris centre
+(x_i, y_i) is compared with the eye centre (x_c, y_c); the horizontal offset is normalised by eye width
+w and the vertical offset by the eyelid-based height h.
+11
+
+Figure 5.1: Iris normalisation used for gaze estimation
+r_x = 2.5 (x_i − x_c) / w r_y = 2.0 (y_i − y_c) / h
+(5.2)
+The factors 2.5 and 2.0 amplify displacement and are fixed heuristics, not learned parameters.
+Each eye is smoothed with a weighted moving average over up to eight samples. The two eyes are
+then combined; if the eyes disagree in sign by more than the neutral guard, the eye closer to the
+calibrated reference is used and the other is rejected as a landmark outlier. This prevents a single bad
+iris point from pulling a centred gaze across a threshold.
+Calibration collects sixty frames while the candidate looks at the screen. Values farther than two
+standard deviations from the median are discarded, and the reference is the mean of the inliers. The
+neutral-zone half-widths are
+T_x = max(0.08, 1.6 σ_x) T_y = max(0.10, 1.1 σ_y)
+(5.3)
+Classification compares the deviation (d_x, d_y) with these thresholds, using a slightly smaller
+upward threshold than downward threshold. The first direction that exceeds its threshold is returned,
+in the order up, down, left, right; otherwise the label is looking_at_screen.
+d_y < −0.9T_y → up; d_y > 1.0T_y → down; |d_x| > T_x → left or right
+(5.4)
+Off-screen confidence is the ratio of deviation to threshold, clipped to 100 percent; on-screen
+confidence is 100 minus the largest normalised deviation, clipped to the range 0-100. These are
+threshold-relative heuristic values, not probabilities. A label must persist for three consecutive frames
+before it replaces the current label, which suppresses single-frame flicker.
+Limitations: the iris offset is not an angle, so there is no angular error metric; calibration is
+automatic and does not ask the candidate to fixate a target; glasses, occlusions and extreme head
+angles degrade the landmarks; and a deliberate glance and a brief misclassification are
+indistinguishable at the frame level. The event layer compensates with duration weighting, but it
+cannot recover a label that is systematically wrong.
+5.5 Head-Pose Estimation
+Head pose is derived geometrically from landmarks rather than by fitting a 3D model. Eye centres
+E_L and E_R define a horizontal axis, forehead F and chin C define a vertical axis, and their cross
+12
+
+product gives the face normal.
+h = (E_R − E_L)/‖E_R − E_L‖, v = (C − F)/‖C − F‖, n = h × v
+(5.5)
+roll = atan2(h_y, h_x), pitch = asin(n_y), yaw = −atan2(n_x, n_z)
+(5.6)
+Angles are smoothed over ten samples. Calibration uses the median and the median absolute
+deviation: samples beyond 2.5 MAD are discarded, and the reference is the mean of the inliers.
+Thresholds adapt to the calibration spread and are clipped to sensible ranges.
+T_roll = clip(2σ_roll, 6, 15), T_pitch = clip(2σ_pitch, 6, 15), T_yaw = clip(2σ_yaw, 8,
+20)
+(5.7)
+The classifier tests significant pitch, significant yaw, slight yaw, slight pitch, significant roll,
+slight roll, and finally straight. A significant axis must exceed its threshold and dominate the
+competing axis. The returned codes for up, down, left, right and tilt feed the head_away event; the
+slight_* codes are displayed but not scored.
+Two limitations are recorded rather than hidden. First, the yaw sign convention returns
+looking_right when the yaw difference is negative and looking_left when it is positive, which is
+the opposite of the intuitive mirrored-frame reading; the labels have not been validated against
+labelled left/right trials. Roll shows the same inversion pattern. Second, if the calibration MAD is zero
+the inlier filter can produce an empty list and the mean becomes undefined. Neither defect affects the
+interface, but both must be resolved before head direction is used as evidence.
+5.6 Phone and Object Detection
+Phone detection uses YOLOv4-tiny through OpenCV's DNN module. The frame is converted to a
+416x416 blob with 1/255 scaling and RGB swap. The network returns class scores and box offsets.
+For each detection the highest-scoring class is selected; detections at or below 0.45 are discarded;
+non-maximum suppression with an IoU threshold of 0.4 removes duplicates; and only the COCO
+class cell phone (class 67) is retained. Every other class is dropped so that the history, the user
+interface and the CSV stay focused.
+box = (c_xW − wW/2, c_yH − hH/2, wW, hH)
+(5.8)
+IoU(A,B) = |A ∩ B| / |A ∪ B|, suppress if IoU > 0.4
+(5.9)
+The object worker runs once per second, independently of the video stream. A phone becomes a
+scored event when at least one current detection has the class cell phone. The detector's confidence
+is stored in the snapshot but is not propagated into the score. An optional motion gate can skip
+inference when the scene is unchanged; it is disabled by default because a slowly introduced object
+could otherwise be missed.
+Limitations: only phones are scored, although the model can detect other classes; a phone that
+appears between inference ticks can be missed; there is no tracking across frames; and no labelled
+precision, recall or mAP exists. A single stock-image check confirmed that the detection path works
+(0.603 confidence on a clear phone photograph at the 0.45 threshold), but that is a qualitative check,
+not a recall measurement.
+5.7 Audio Monitoring and Speech Recognition
+Audio is captured at 16 kHz, mono, 16-bit with 1024-sample chunks. The SpeechRecognition
+recogniser performs energy-based voice activity detection with a pause threshold of 0.5 s, a phrase
+threshold of 0.3 s and a non-speaking duration of 0.3 s. The ambient energy threshold starts at 200 and
+adapts dynamically with a ratio of 1.5. Detected phrases are sent to Google Web Speech, with a
+Sphinx fallback on request errors, and the transcript is split into words and sentences.
+Speech is displayed and logged but deliberately not scored: a transcript without semantic
+analysis cannot distinguish a legitimate question to the invigilator from a conversation with a helper.
+The recognition depends on network access, the fallback is less accurate, and the background-noise
+13
+
+metric is an energy threshold rather than a calibrated sound level. Audio recording also raises consent
+and retention issues that are discussed in Chapter 9.
+5.8 Calibration Procedure
+Gaze and head calibration are automatic. When a session starts, both trackers enter a calibration state
+and collect sixty and ninety frames respectively while the candidate looks at the screen. Gaze
+calibration uses the median and standard deviation, discards outliers beyond two standard deviations,
+and sets the reference and neutral zone from the inliers. Head calibration uses the median and median
+absolute deviation, discards outliers beyond 2.5 MAD and clips the thresholds. A recalibration control
+resets both trackers, and the calibration state is reset at the start of every student session.
+5.9 Event Snapshot Construction
+Every second the analysis loop assembles one snapshot from the detector state. The snapshot is the
+only interface between detection and scoring, which is what makes the score inspectable.
+Table 5.1: Snapshot fields passed to the scoring engine
+Field
+Source
+Condition
+verification_status
+Session
+Verified, Failed, or none
+verification_elapsed
+Session timer
+Seconds since verification began
+face_count
+Face worker
+dlib count, updated every 5 s
+no_face
+Gaze or head code
+Either tracker reports no face
+gaze_away
+Gaze code
+Up, down, left or right
+head_away
+Head code
+Up, down, left, right or tilt
+phone_visible
+Object detector
+Any cell-phone detection
+5.10 Session Lifecycle and API Layer
+A session begins when a registered student is selected. The application opens the camera, starts the
+workers, resets the trackers and scoring engine, and sets the session event. It ends when the candidate
+presses End Session or the browser terminates the examination after three tab switches; stopping
+clears the event, stops audio, releases the camera, resets state and resets the avatar.
+5.11 Dashboard Polling and Rendering
+The browser polls /status on a 1.5 s interval through a single controller. Each poll updates the
+session phase, the risk card, the avatar, the five detection tabs and the control states. Polling pauses
+while the document is hidden, which also reduces unnecessary server load when the candidate
+switches tabs. The avatar is synchronised through a data-state attribute: the Python controller writes
+the state, the DOM adapter observes the attribute and blends the corresponding Three.js expression.
+5.12 Configuration and Runtime Tuning
+5.13 Summary
+Each component is deliberately simple and replaceable: landmark geometry for gaze and head, a
+descriptor distance for identity, a small object detector for phones and an energy-based speech
+pipeline. The simplicity keeps the system runnable on CPU, but it also explains the limitations that
+reappear in Chapter 9. The next chapter shows how these outputs are aggregated into a score and
+translated into feedback.
+14
+
+CHAPTER 6
+Cheating-Risk Scoring and Avatar Feedback Mechanism
+6.1 Rationale for Event-Based Scoring
+A per-frame score is unstable. A single misclassified frame would add points, a blink would remove
+them, and the displayed number would oscillate faster than a human can interpret. The scoring layer
+therefore consumes events, not frames. An event is a named behaviour that is present or absent at a
+given time; the engine maintains one episode per behaviour, weights it by duration, decays it over
+time, caps the contribution of each evidence group and smooths the total. The result is a 0-100 index
+with a per-signal explanation.
+The design is explicitly not a probability. The weights and caps are product decisions chosen to
+make the score interpretable and to keep one weak signal from dominating. They have not been fitted
+to labelled cheating data, and the report does not treat them as estimated parameters.
+6.2 Event Model and Episode Lifecycle
+Every event belongs to one of four groups: identity, attention, objects or context. An episode records
+the event kind, its group, weight, half-life, start time, last-seen time, duration thresholds, hold time,
+current points and whether it is active. Continuous events move through four states (the episode
+lifecycle): idle, active while the signal is present, inactive during the hold period after the signal
+disappears, and decaying until the points fall below the retention threshold. If the signal returns before
+the episode expires, the same episode resumes rather than starting a second one.
+6.3 Continuous-Event Accumulation and Duration Weighting
+A continuous episode earns points gradually. Let Δt be the time since the episode started, w the event
+weight, c the event confidence and t_min and t_full the duration thresholds. The points at time t are
+p(t) = w · f(Δt) · c
+(6.1)
+f(Δt) = clip((Δt − t_min) / (t_full − t_min), 0, 1)
+(6.2)
+A brief event therefore contributes nothing, and a sustained event reaches full weight after
+t_full. The thresholds differ by event: gaze and head reach full weight at ten seconds, a phone at five
+seconds, and a missing face at fifteen seconds (the duration thresholds). This is the mechanism that
+separates a glance from a sustained deviation without a separate classifier.
+6.4 Pulse Events and Repeated-Event Penalties
+Some events are instantaneous and should not accumulate. A tab switch and an identity failure create a
+pulse: the episode starts inactive with its full points and then decays. Tab switches are applied once
+each, in the order 10, 20 and 30 points, and the third switch also terminates the browser session.
+Identity failure requires two consecutive failed verification statuses and at least 120 seconds since the
+previous identity pulse, which prevents a burst of failed frames from producing repeated penalties.
+6.5 Temporal Decay
+Every episode decays independently with a half-life. For an episode with half-life T½ and points p₀ at
+time t₀,
+p(t) = p₀ · 2^(−(t − t₀)/T½)
+(6.3)
+Decay is applied before each update, so an episode that is still present is re-weighted by its
+current duration rather than simply added to. Half-lives range from thirty seconds for attention events
+to three hundred seconds for tab switches (the half-lives). A decaying episode still contributes to the
+15
+
+group sum after it becomes inactive; this is why the score falls gradually rather than dropping to zero
+when a behaviour stops.
+6.6 Group Caps and Raw-Score Normalisation
+Episodes are summed within their group and the group sum is capped. With group g, cap C_g and
+episode points p_i,
+G_g = min(C_g, Σ_{i∈g} p_i)
+(6.4)
+R = min(100, Σ_g G_g), g ∈ {identity, attention, objects, context}
+(6.5)
+The caps are identity 45, attention 25, objects 45 and context 30 (the group caps). They encode
+a policy: identity problems are serious, attention problems are weak evidence and are capped low, a
+phone is nearly as serious as an identity problem, and tab switches are context rather than proof. The
+raw score R is capped at 100 before smoothing.
+6.7 EMA Smoothing and Risk Categories
+The displayed score is an exponential moving average of the raw score:
+S_t = α R_t + (1 − α) S_{t−1}, α = 0.5, S₀ = R₀
+(6.6)
+At the one-second update cadence, α = 0.5 gives a visible response within a few seconds
+without transmitting single-tick spikes (the smoothing response). The raw score and the smoothed
+score are both exposed, which lets an invigilator see whether a high value is a new event or a decaying
+one. Categories are assigned from the smoothed score: Normal below 20, Low 20-39, Moderate 40-
+59, High 60-79 and Critical 80-100.
+6.8 Identity Gate and Pending / Failed States
+No behavioural score is reported until identity verification succeeds. While verification is in progress
+the risk card shows a pending state and the avatar shows a monitoring message. If twenty seconds
+elapse without a successful match, the session is marked identity-failed and the interface states that
+human review is required; the behavioural score remains withheld. This is a safety decision: without a
+verified identity, a gaze or phone event cannot be attributed to the registered candidate.
+6.9 Worked Scoring Example
+The following example is illustrative, not measured. Verification has completed. At t = 10 s, gaze has
+been away since t = 0, the head has been away since t = 0, and a phone appeared at t = 8 s. The
+duration factors are 1.0 for gaze, 1.0 for head and 0.25 for the phone.
+Table 6.1: Worked example at t = 10 s
+Event
+Weight
+Duration factor
+Points
+Group
+Gaze away
+15
+1.00
+15.00 attention
+Head away
+10
+1.00
+10.00 attention
+Phone
+45
+0.25
+11.25 objects
+The attention group is capped at 25, so it contributes min(25, 25) = 25. The object group contributes
+11.25. Identity and context are zero. The raw score is 36.25, displayed as 36 and classified as Low. If
+the previous smoothed score was 10, the new smoothed score is 0.5 × 36.25 + 0.5 × 10 = 23.1. After
+the gaze event ends, its points halve every thirty seconds while the phone continues to contribute until
+it is removed from the frame and its half-life expires.
+6.10 Avatar State Machine
+The avatar controller is a deterministic state machine over four states. It reads the smoothed score, the
+identity flags and the active contributions, and writes a state, a label, a message and a tone. Entry is
+16
+
+immediate: a score of 20 enters alert, 50 enters warning and 80 enters critical. Exit is delayed: the
+state must remain below the exit threshold for three seconds, or for ten seconds when returning to
+neutral. The asymmetric thresholds (20/17, 50/47, 80/77) plus the persistence rule prevent flicker
+when the score sits on a boundary.
+Figure 6.1: Avatar state machine with entry and exit thresholds
+6.11 Message Selection and Priority
+Messages are selected from the active contributions, not from the state alone. A phone outranks every
+other condition. Two or more attention indicators produce a combined posture message. Gaze, head,
+tab, multiple faces, face absence and identity failure follow in that order. If no contribution is active,
+the warning and critical states still provide a generic message; neutral has no bubble.
+Table 6.2: Message priority
+Priority
+Condition
+Message
+100 Phone
+Please put your phone away.
+90 Two or more of gaze, head, tab
+Please maintain an appropriate examination posture and keep your attention on the screen.
+80 Gaze, warning or critical
+Please return your attention to the examination.
+80 Gaze, otherwise
+Please look towards your screen.
+70 Head
+Please keep your attention on the examination.
+60 Tab switch
+Please remain on the examination tab.
+50 Multiple faces
+Please make sure only the registered student is visible.
+40 Face absent
+Please keep your face clearly visible to the camera.
+35 Identity failure
+Please keep your face clearly visible so identity verification can continue.
+10 Critical fallback
+Repeated unusual activity has been noticed. Please follow the examination guidelines.
+10 Warning fallback
+Please continue to follow the examination guidelines.
+0 Neutral
+No message
+6.12 Hysteresis, Cooldowns and Recovery
+Three timing rules govern the bubble. A message stays visible for at least eight seconds so that it can
+be read. A message that is not higher priority cannot replace the current message within a ten-second
+cooldown. A return to neutral requires ten seconds below the exit threshold. The state and the message
+are tracked separately: an episode may still be decaying and contributing to the score while it is no
+longer active enough to justify a message, which is why the bubble can clear before the score returns
+to zero.
+6.13 Three-Dimensional Expression Mapping
+The browser renders the avatar with Three.js. Four server states map to three expressions: neutral to
+neutral, alert to concerned, and both warning and critical to angry. Warning and critical remain
+17
+
+distinguishable through the label, the message and the card tone even though the face is the same.
+Each expression is a set of target parameters (brow raise, brow angle, eyelid openness, mouth curve,
+mouth opening, cheek volume, head pitch, yaw, roll, lean and shoulder) blended with exponential
+damping, so a change of state is animated rather than instantaneous.
+Figure 6.2: The three rendered expressions: neutral, concerned and angry
+6.14 Complete Avatar Response Inventory
+Table 6.3 is the complete inventory of states and responses in the current implementation. Every row
+is reachable from the code; no state is aspirational.
+Table 6.3: Complete avatar response inventory
+ID
+Condition
+Trigger
+Expression
+Label
+Message
+Score
+impact
+Priority
+A1
+Neutral
+score < 20, no
+active event
+neutral
+All good
+—
+none
+0
+A2
+Alert
+score ≥ 20
+concerned
+Please stay
+focused
+event message or none
+none
+event
+A3
+Warning
+score ≥ 50
+angry
+Please follow the
+guidelines
+guideline fallback
+none
+10
+A4
+Critical
+score ≥ 80
+angry
+Please correct your
+behaviour
+repeated-activity fallback
+none
+10
+A5
+Camera
+unavailable
+camera closed
+neutral
+Monitoring paused
+Monitoring paused — camera unavailable.
+none
+100
+A6
+Identity
+pending
+verification in
+progress
+neutral
+Identity check
+Identity verification is in progress.
+none
+100
+A7
+Identity failed
+20 s without match
+neutral
+Identity check
+Please keep your face clearly visible so
+identity verification can complete.
+none
+100
+A8
+Phone
+active phone
+episode
+angry
+state label
+Please put your phone away.
+45
+100
+A9
+Multiple
+attention
+≥ 2 of gaze, head,
+tab
+angry
+state label
+Please maintain an appropriate examination
+posture and keep your attention on the screen.
+capped
+90
+A10
+Gaze (alert)
+active gaze, alert
+concerned
+Please stay
+focused
+Please look towards your screen.
+15
+80
+A11
+Gaze
+(warning+)
+active gaze,
+warning or critical
+angry
+state label
+Please return your attention to the
+examination.
+15
+80
+A12
+Head
+active head episode
+angry
+state label
+Please keep your attention on the
+examination.
+10
+70
+A13
+Tab switch
+active tab pulse
+angry
+state label
+Please remain on the examination tab.
+10/20/30
+60
+A14
+Multiple faces
+face count > 1
+angry
+state label
+Please make sure only the registered student
+is visible.
+30
+50
+A15
+Face absent
+no face for 5 s
+angry
+state label
+Please keep your face clearly visible to the
+camera.
+15
+40
+A16
+Identity failure
+two failed checks,
+120 s gap
+angry
+state label
+Please keep your face clearly visible so
+identity verification can continue.
+35 pulse
+35
+18
+
+6.15 Why the Avatar Is Presentation-Only
+The avatar has no write access to the score. It reads the risk snapshot and produces presentation fields;
+it cannot add, remove or modify points. This separation is deliberate. A feedback component that
+could change the score would create a loop in which the candidate's reaction to the avatar alters the
+evidence used to judge them. It also keeps the evaluation tractable: the scoring rules can be tested
+without a browser, and the avatar rules can be tested without a detector.
+The deterrence rationale is a hypothesis. A visible, calm agent may make the candidate aware
+that behaviour is observed and may encourage a return to the screen. The present study does not
+measure whether it does. Claims about deterrence are therefore confined to future work (Section 9.6).
+6.16 Summary
+The scoring mechanism converts noisy detections into duration-weighted, decaying, capped and
+smoothed evidence with a visible explanation. The avatar converts that evidence into a restrained,
+prioritised response. Both layers are deterministic and separately testable, which is what makes the
+evaluation in Chapter 8 meaningful even without labelled detector data.
+19
+
+CHAPTER 7
+User Interface and System Workflow
+7.1 Registration and Student Selection
+Registration is a single form: student identifier, name, email, phone number and a passport-style
+photograph. The photograph is checked for quality and a single face; the encoding is stored in
+MongoDB and the image is written to the passport_photos directory. Existing students are listed
+below the form, and selecting one starts a session (the registration flow).
+7.2 Face-Verification Workflow
+Selecting a student opens the camera and starts the verification window. The dashboard shows the
+verification status, the current similarity, the number of checks and the time remaining. A successful
+match marks the session verified and releases the behavioural score; a timeout or repeated mismatch
+marks it failed and instructs the candidate to keep the face visible. The risk card shows an identity-
+check state rather than a numeric score until the gate opens.
+7.3 Live Monitoring Dashboard
+The dashboard is a three-column layout under a header (Figure 7.1). The left column carries the video
+feed and the recalibration control. The centre column carries the virtual invigilator and the risk card.
+The right column carries the five detection tabs. A status strip above the feed summarises the session,
+the identity state and the tab-lock timer, and the End Session control is always visible.
+20
+
+Figure 7.1: Live dashboard with the camera feed suppressed for publication
+The screenshot was captured from the running application with the video element replaced by a
+neutral placeholder, so no participant image appears in this report. The layout, controls and live values
+are otherwise unmodified.
+7.4 Detection Tab Navigation and Results Panel
+Table 7.1: Detection tabs and displayed data
+Tab
+Primary values
+Secondary values
+Eye Tracking
+Gaze direction and confidence
+Blink rate, on-screen percentage, reading sessions
+Head Tracking
+Head direction and confidence
+Movement count, straight-time percentage, intensity, history
+Face Verification
+Verification state and confidence
+Checks, time remaining, last check
+Audio Monitoring
+Speech activity and last transcript
+Word and sentence counts, noise level, headphone state
+Object Detection
+Recent phone detections
+Total detections, time since last detection
+7.5 Risk and Avatar Presentation
+The risk card shows the smoothed score, the category, a progress bar, the active contributions with
+their points and durations, and a compact meta line with tab count and peak score. The avatar card
+shows the state label, the current message and the rendered character. The two cards are adjacent so
+that the candidate and the invigilator can see why the agent is speaking.
+21
+
+7.6 Session Controls, Tab Guard and Termination
+Three tab switches are permitted evidence of leaving the examination. The first two produce a modal
+warning with a countdown; the third terminates the session, stops polling and releases the hardware.
+Each switch is also sent to the scoring engine as a pulse worth 10, 20 and 30 points respectively. The
+guard is a browser-level control, not a lockdown: it records and warns, but it cannot prevent a
+determined candidate from using another device.
+7.7 Recording and PDF Reporting
+The dashboard can export a PDF report for a selected duration. The report contains session metadata,
+verification summary, gaze and head metrics, audio metrics and object detections, drawn on a simple
+canvas. The duration control is currently not applied to the underlying data; the report always
+summarises the current session. This is recorded as a known limitation rather than presented as a
+filtering feature.
+7.8 Empty, Pending and Error States
+7.9 Responsiveness and Accessibility
+The layout uses a fluid three-column grid that collapses to a single column on narrow screens. Status
+is never conveyed by colour alone: every state has a text label. The avatar carries an aria-label
+derived from the state label, and the message bubble is plain text. The video is a decorative
+monitoring element rather than the only source of information. Keyboard operation is limited to
+standard form controls and the tab-guard dialog; a full keyboard audit has not been performed.
+7.10 Summary
+The interface exposes the evidence, the score and the feedback in one screen and degrades to explicit
+pending and error states rather than silently showing stale values. The next chapter evaluates the
+deterministic layers and the runtime behaviour, and states precisely what remains unmeasured.
+22
+
+CHAPTER 8
+Testing, Results and Performance Evaluation
+8.1 Evaluation Objectives and Research Questions
+The evaluation is organised around five questions, mapped to their evidence in the questions below.
+RQ1 to RQ4 are answered from executed measurements. RQ5 is not answered, because no labelled
+dataset was collected, and it is carried to Appendix D.
+Separating these questions matters. A correct implementation of a scoring rule is not evidence
+that the rule detects cheating, and a stable frame rate is not evidence of detection accuracy.
+8.2 Datasets, Ground Truth and Annotation Protocol
+No labelled dataset exists in the repository. the planned corpora records the planned corpora and their
+status. The protocol is specified in Appendix C and in evaluation/annotations/README.md; it is
+reported here so that the missing results have a defined path to completion.
+8.3 Experimental Setup and Reproducibility
+All measurements were collected on one machine with no discrete GPU, using the integrated webcam
+at 640 by 480 pixels and a 15 fps analysis target. Table 8.1 records the environment; the same values
+are stored with the raw results so that a run can be repeated.
+Table 8.1: Experimental environment
+Item
+Value
+Processor
+AMD Ryzen 7 7735U, 8 cores / 16 threads
+Memory
+15.3 GB
+Operating system
+Windows 11 Pro, build 10.0.26100
+Python / OpenCV / MediaPipe
+3.10.11 / 4.11.0 / 0.10.9
+NumPy / Matplotlib / psutil
+1.26.4 / 3.10.9 / 7.2.2
+Camera
+640 × 480, analysis target 15 fps
+Repository commit
+62f6e71
+The deterministic scripts depend only on the listed versions and can be regenerated on any machine
+with the same environment. The runtime measurements depend on background load and camera
+behaviour and characterise this machine only.
+8.4 Unit, Regression and Integration Testing
+Three automated layers exist (Table 8.2). The unit suite covers logic that does not require a camera:
+the avatar controller, the gaze helpers and the head-metric helpers. Two deterministic harnesses drive
+the scoring engine and the avatar controller with synthetic input. A syntax check compiles the
+application and evaluation modules.
+Table 8.2: Automated test layers
+Layer
+Scope
+Result
+Unit tests
+Avatar, gaze helpers, head metrics
+31 / 31 pass
+Scoring validation
+Eleven deterministic sequences
+11 / 11 pass
+Avatar validation
+Thirteen state and message scenarios
+13 / 13 pass
+Syntax check
+Application and evaluation modules
+pass
+The unit suite executes in under one second. It does not exercise the detectors, the database or the
+browser, so a passing suite is a regression guard rather than a performance claim.
+23
+
+8.5 Event-Processing and Scoring Validation
+The scoring engine was driven by deterministic timestamped events with no camera involved. After
+each step the engine emitted its raw score, smoothed score and category, and the trace was written to
+CSV. Table 8.3 compares the observed values with those derived from the documented rules.
+Table 8.3: Scoring rule conformance (11 checks)
+Check
+Expected
+Observed
+Result
+Neutral session stays at zero
+0
+0
+pass
+Brief gaze has no duration factor
+0
+0.0
+pass
+Sustained gaze reaches weight
+15
+15.0
+pass
+Attention group cap
+25
+25.0
+pass
+Phone reaches weight
+45
+45.0
+pass
+Mixed attention and phone
+raw > 50
+18.8 + 33.2 = 52
+pass
+Three tab switches
+context ≤ 30, count 3
+30.0, 3
+pass
+Score decays after gaze ends
+later lower
+14 to 9
+pass
+Identity gate withholds score
+pending = 1, identity_ok = 0
+1, 0
+pass
+Identity-failure pulse
+at least one pulse
+10 decaying samples
+pass
+Categories in defined bands
+valid bands
+Normal / Low / Moderate
+pass
+Figure 8.1: Raw and smoothed score trace for the controlled sequence
+All eleven checks matched the specification; Figure 8.1 plots the corresponding trace. The checks
+confirm internal consistency only. They do not establish that the weights correspond to real
+misconduct, and the score remains a heuristic index rather than a probability.
+8.6 Avatar Feedback Validation and Latency
+The avatar controller was driven by synthetic risk snapshots at each band boundary and at each
+message condition. Table 8.4 lists the thirteen scenarios and the observed output.
+Table 8.4: Avatar state and message conformance (13 checks)
+Scenario
+Observed
+Result
+Score 19 / 20
+neutral / alert
+pass
+24
+
+Scenario
+Observed
+Result
+Score 49 / 50
+alert / warning
+pass
+Score 79 / 80
+warning / critical
+pass
+Score 100
+critical
+pass
+Phone present
+“Please put your phone away.”
+pass
+Multiple attention indicators
+combined posture message
+pass
+Duplicate message inside cooldown
+revision unchanged
+pass
+Warning downgrade persistence
+warning, warning, warning, alert, alert
+pass
+Camera off
+muted monitoring, no accusation
+pass
+Identity pending
+muted identity-check message
+pass
+State selection followed the thresholds exactly: 19 remains neutral, 20 becomes alert, 50 becomes
+warning and 80 becomes critical. Message priority placed the phone instruction above attention
+messages, duplicate messages respected the cooldown, and the camera-off and identity-pending states
+suppressed accusatory language. the state timeline shows the state timeline.
+The Three.js renderer sustains 29.9 frames per second against a 30 frame target, with 34 draw
+calls and 40,304 triangles. One end-to-end latency sample was taken by posting three tab-switch
+events and observing the avatar card attribute; the first state change occurred 2206.5 ms after the first
+request. The interval includes the one-second server update and the 1.5 s browser poll, so it measures
+feedback latency rather than render time. A single sample is not a distribution.
+8.7 System Performance and Ablation
+Two 60-second runs were recorded through the performance endpoint: idle monitoring with no
+selected student, and an active session with object detection enabled. Table 8.5 summarises both runs
+and per-stage latency reports per-stage latency.
+Table 8.5: Runtime performance over 60 s
+Metric
+Idle
+Active
+Samples
+20
+20
+Capture FPS, mean
+30.02
+29.46
+Analysis FPS, mean
+12.92
+12.68
+CPU, mean (% of one core)
+34.22
+42.81
+Resident memory, mean
+460.20 MB
+571.54 MB
+Dropped frames over run
+997
+998
+Object inference runs
+0
+57
+Figure 8.2: Capture and analysis frame rate during the active session
+25
+
+The analysis loop is capped at 15 fps but achieved 12.7-12.9 fps because MediaPipe and the gated
+models consume part of the tick budget. Dropped frames are the difference between captured and
+analysed frames; the capture thread deliberately keeps only the newest frame. CPU is process CPU as
+a percentage of one core. Verification runs were zero during the sampled window because verification
+had completed before the first sample, although the verification EMA still recorded 518.56 ms.
+The avatar ablation compared the page requestAnimationFrame rate with the renderer active
+and after disposal: 59.96 and 60.14 fps, a difference of 0.18 fps over three seconds. Within this short
+test the avatar imposed no measurable page-level cost. The remaining planned ablations (shared
+versus separate FaceMesh, analysis cadence, object cadence, motion gate) were not executed and are
+not reported.
+8.8 Threats to Validity
+Hardware and sample size. One machine, one camera and 60-second windows; no confidence
+intervals because runs were not repeated.
+Missing labels. No detector accuracy can be computed without annotated frames, face pairs,
+boxes or transcripts.
+Heuristic confidence. Gaze percentages, head percentages and object scores are not calibrated
+probabilities.
+Self-referential scoring validation. The rules were tested against their own specification, not
+against observed misconduct.
+Unmeasured deterrence. No user study was run.
+Short latency sample. The 2206.5 ms figure is a single observation dominated by polling.
+Effective frame coverage. Analysis ran below the 15 fps cap, so analysed coverage is lower than
+the capture rate suggests.
+8.9 Summary
+The chapter establishes that the scoring and avatar rules behave as specified, characterises the runtime
+envelope, reports a single feedback latency sample and documents the rendering cost. It does not
+establish detector accuracy or deterrence. Appendix D lists every unmeasured metric with the data
+required to produce it.
+26
+
+CHAPTER 9
+Discussion, Limitations and Future Scope
+9.1 Interpretation of Findings
+The results support a narrow but useful conclusion: the integration works. A single CPU process can
+capture, analyse and score a session while keeping the video responsive and the feedback
+deterministic. The scoring engine behaves as specified across controlled sequences, and the avatar
+responds to the documented conditions with the documented messages. These are claims about
+software behaviour, and they are the claims the evidence can carry.
+The results do not support a claim about detection quality. No labelled corpus was collected, so
+accuracy, recall, false-alarm rate and calibration remain unknown. The descriptive logs show that the
+detectors produce output, not that the output is correct. A reader should treat the score as a structured
+summary of detector output, not as a measurement of cheating.
+9.2 Technical Strengths
+Shared inference. One FaceMesh pass serves gaze and head, which is the main reason the
+analysis loop remains usable on CPU.
+Separation of concerns. Detectors, scoring, avatar and interface have narrow interfaces and can
+be tested independently.
+Transparent aggregation. The score exposes its contributions, group caps and history rather than
+returning a single opaque number.
+Restrained feedback. The avatar prioritises phone and posture messages, suppresses duplicates
+and avoids accusatory language.
+Evidence discipline. The evaluation separates measured values, descriptive logs and unmeasured
+metrics.
+9.3 Limitations of the Current Implementation
+Table 9.1: Limitations and their consequences
+Limitation
+Consequence
+Mitigation
+No labelled dataset
+Detector accuracy unknown
+Collect D1-D4; run the harness
+Uncalibrated similarity
+Face threshold is a design choice
+ROC/EER study on identity-disjoint pairs
+No liveness detection
+Photo or replay can pass
+Add presentation-attack detection
+Head sign ambiguity
+Left/right labels may invert
+Validate on labelled trials; fix signs
+Mixed confidence scales
+60/70 checks unreliable
+Normalise to 0-100
+No temporal hysteresis at detector boundary
+Brief misclassification starts an episode
+Add debounce before event creation
+Single session per process
+No multi-tenant deployment
+Move state to a store; add worker isolation
+No authentication
+Local MongoDB is open
+Add auth and TLS before network use
+Report duration ignored
+PDF always covers the whole session
+Filter events by timestamp
+No avatar user study
+Deterrence unmeasured
+Controlled study with consent
+9.4 Ethical, Legal and Privacy Considerations
+The system processes biometric identifiers, audio and behavioural telemetry, and it may be used on
+students in a position of unequal power. Consent must be informed and revocable where the law
+allows; retention must be bounded; access must be role-based; and the candidate must be told that a
+score is not a verdict. The present implementation stores face photographs and encodings locally,
+keeps no automatic retention schedule and has no authentication, so it is a laboratory prototype rather
+than a compliant deployment.
+27
+
+There is also a fairness risk. Face detection and landmark accuracy vary with skin tone, glasses,
+facial hair, lighting and camera quality. Without disaggregated evaluation, a system can impose a
+higher false-alarm burden on some groups. The evaluation protocol in Appendix C therefore requires
+balanced participation and reports exclusions.
+9.5 Comparison with Reviewed Systems
+The comparison is not a ranking. Atoum et al. and AutoOEP report detection performance on collected
+data; this work does not. The contribution here is the inspectable aggregation and feedback layer,
+which those systems do not provide in the same form.
+9.6 Future Scope
+Labelled evaluation. Collect D1-D4, run the supplied scripts and replace every placeholder in
+Appendix D with a measured value.
+Liveness. Add blink, depth or challenge-response liveness before any high-stakes use.
+Calibration. Replace threshold-relative confidence with calibrated scores and report reliability
+diagrams.
+Deterrence study. Run a controlled, consented study comparing sessions with and without the
+avatar, measuring return-to-screen latency and false alarms.
+Multi-session architecture. Move session state out of process memory and add authentication,
+audit logging and retention controls.
+Audio semantics. If speech is to be scored, add a validated keyword or intent model rather than
+counting words.
+9.7 Summary
+The prototype demonstrates a credible integration and a transparent scoring and feedback design. Its
+limitations are those of an unevaluated research system: no labelled accuracy, no liveness, no user
+study and no production hardening. These are addressable, and the evaluation harness is the starting
+point.
+28
+
+CHAPTER 10
+Conclusion
+10.1 Summary of the Work
+This report documented the design, implementation and evaluation of a multimodal proctoring
+framework. The system captures a webcam and microphone stream, verifies identity with a 128-
+dimensional face descriptor, estimates gaze from iris geometry and head pose from facial axes, detects
+phones with YOLOv4-tiny, transcribes speech, aggregates detector outputs into duration-weighted
+episodes, and presents the resulting risk through a four-state virtual invigilator.
+10.2 Objectives Revisited
+Table 10.1: Objectives and status
+Objective
+Status
+Evidence
+O1. Integrate five detection components
+Achieved
+Chapters 4-5
+O2. Event-based scoring with decay and caps
+Achieved
+Chapter 6; 11/11 checks
+O3. Rule-based avatar feedback
+Achieved
+Chapter 6; 13/13 checks
+O4. Unified dashboard and session controls
+Achieved
+Chapter 7
+O5. Reproducible evaluation
+Partly achieved
+Chapter 8; detector accuracy pending
+10.3 Principal Contributions
+The contribution is not a new detector. It is an inspectable integration: a single Process that fuses weak
+signals into a transparent index, a scoring model that separates duration, decay and evidence group, a
+restrained feedback agent that is explicitly presentation-only, and an evaluation harness that states
+what is known and what is not.
+10.4 Concluding Remarks
+Automated proctoring is an evidential technology, not only a computer-vision one. A system that
+reports a number without exposing its evidence invites misuse, and a system that claims accuracy
+without labelled evaluation invites false confidence. This prototype takes the opposite position: it
+shows its work, limits its claims, and defines the experiments that would justify stronger ones. That is
+the appropriate starting point for a system that will be used to judge people.
+29
+
+REFERENCES
+All references were checked against a publisher, DOI or preprint record in December 2026. Reference [3] is a
+withdrawn preprint and is marked accordingly.
+[1] Atoum, Y., Chen, L., Liu, A. X., Hsu, S. D. H., & Liu, X. (2017). Automated online exam proctoring. IEEE
+Transactions on Multimedia, 19(7), 1609-1624. https://doi.org/10.1109/TMM.2017.2656064
+[2] Nigam, A., Pasricha, R., Singh, T., & Churi, P. (2021). A systematic review on AI-based proctoring systems: Past,
+present and future. Education and Information Technologies, 26(5), 6421-6445. https://doi.org/10.1007/s10639-
+021-10597-x
+[3] Naveen, A. K. (2025). AutoOEP: A multi-modal framework for online exam proctoring (arXiv:2509.10887)
+[Withdrawn preprint]. arXiv. https://doi.org/10.48550/arXiv.2509.10887
+[4] Kartynnik, Y., Ablavatski, A., Grishchenko, I., & Grundmann, M. (2019). Real-time facial surface geometry from
+monocular video on mobile GPUs (arXiv:1907.06724). In CVPR Workshop on Computer Vision for
+Augmented and Virtual Reality.
+[5] Bochkovskiy, A., Wang, C.-Y., & Liao, H.-Y. M. (2020). YOLOv4: Optimal speed and accuracy of object detection
+(arXiv:2004.10934). arXiv. https://doi.org/10.48550/arXiv.2004.10934
+[6] Redmon, J., & Farhadi, A. (2018). YOLOv3: An incremental improvement (arXiv:1804.02767). arXiv.
+https://doi.org/10.48550/arXiv.1804.02767
+[7] Soukupova, T., & Cech, J. (2016). Real-time eye blink detection using facial landmarks. In 21st Computer Vision
+Winter Workshop (CVWW 2016), 1-8.
+[8] King, D. E. (2009). Dlib-ml: A machine learning toolkit. Journal of Machine Learning Research, 10, 1755-1758.
+[9] Schroff, F., Kalenichenko, D., & Philbin, J. (2015). FaceNet: A unified embedding for face recognition and
+clustering. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 815-
+823. https://doi.org/10.1109/CVPR.2015.7298682
+[10] He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. In Proceedings of the
+IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 770-778.
+https://doi.org/10.1109/CVPR.2016.90
+[11] Zhang, X., Sugano, Y., Fritz, M., & Bulling, A. (2017). It's written all over your face: Full-face appearance-based
+gaze estimation. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition
+Workshops (CVPRW).
+[12] Murphy-Chutorian, E., & Trivedi, M. M. (2009). Head pose estimation in computer vision: A survey. IEEE
+Transactions on Pattern Analysis and Machine Intelligence, 31(4), 607-626.
+https://doi.org/10.1109/TPAMI.2008.106
+[13] Picard, R. W. (1997). Affective Computing. MIT Press.
+[14] Cassell, J. (2000). Embodied conversational interface agents. Communications of the ACM, 43(4), 70-78.
+https://doi.org/10.1145/332051.332075
+[15] Google AI Edge. (n.d.). MediaPipe Face Mesh. Retrieved December 2026, from https://github.com/google-ai-
+edge/mediapipe/wiki/MediaPipe-Face-Mesh
+[16] OpenCV. (n.d.). Deep Neural Networks (dnn module). Retrieved December 2026, from
+https://docs.opencv.org/4.x/d6/d0f/group__dnn.html
+[17] Uberi. (n.d.). SpeechRecognition: Library for performing speech recognition. Retrieved December 2026, from
+https://pypi.org/project/SpeechRecognition/
+[18] Three.js. (n.d.). Three.js documentation. Retrieved December 2026, from https://threejs.org/docs/
+[19] MongoDB. (n.d.). MongoDB documentation. Retrieved December 2026, from https://www.mongodb.com/docs/
+[20] Pallets Projects. (n.d.). Flask documentation. Retrieved December 2026, from https://flask.palletsprojects.com/
+30
+
+APPENDIX A
+Configuration Reference
+A.1 Environment Variables
+All settings are read from environment variables with the IPF_ prefix and fall back to the defaults
+below. Values are read once at import time.
+Table A.1: Configuration variables
+Variable
+Default
+Meaning
+FLASK_SECRET_KEY
+dev-only-change-me
+Flask session secret
+MONGODB_URI
+mongodb://localhost:27017/
+Database connection
+IPF_CAMERA_INDEX
+0
+OpenCV capture index
+IPF_FRAME_WIDTH / HEIGHT
+640 / 480
+Capture resolution
+IPF_ANALYSIS_FPS
+15.0
+Analysis cadence; 0 = uncapped
+IPF_GAZE_LOG_DEBOUNCE
+0.5
+Seconds before a gaze change is logged
+IPF_OBJECT_DETECTION_ACTIVE
+True
+Enable the object worker
+IPF_OBJECT_INTERVAL
+1.0
+Seconds between YOLO runs
+IPF_OBJECT_INPUT_SIZE
+416
+Network input size
+IPF_OBJECT_CONFIDENCE
+0.45
+Detection threshold
+IPF_OBJECT_MOTION_GATE
+False
+Skip YOLO on a static scene
+IPF_FACE_DETECT_UPSAMPLE
+0
+HOG upsampling
+IPF_FACE_LIVE_SAMPLES
+1
+Encodings per live check
+IPF_FACE_VERIFY_INTERVAL
+1.5
+Seconds between checks
+IPF_FACE_MONITORING_ENABLED
+False
+Post-enrolment re-verification
+IPF_FACE_MONITOR_INTERVAL
+5.0
+Monitoring cadence
+IPF_STREAM_FPS
+15.0
+MJPEG publish rate
+IPF_JPEG_QUALITY
+80
+JPEG quality
+IPF_LOG_LEVEL
+INFO
+Logging level
+IPF_AUDIO_AUTOSTART
+True
+Start audio with the session
+A.2 Model and Data Files
+The repository expects yolov4-tiny.cfg, yolov4-tiny.weights and coco_names.txt beside the
+detector module. Missing files are downloaded by scripts/download_models.py or by the
+detector's own fallback. Face photographs are written to passport_photos/; object detections and
+transcripts are exported on demand as CSV and JSON.
+31
+
+APPENDIX B
+API and Data Schema
+B.1 Status Payload
+/status returns one JSON object combining the detector state, the risk snapshot and the avatar
+snapshot. The principal keys are listed in Table B.1. The response is designed for polling and contains
+no binary data.
+B.2 Stored Records
+MongoDB stores one document per student in the users collection. The document contains name,
+email, phone, photo_path, face_encoding (binary 128-dimensional float array) and timestamps.
+Verification attempts are appended to a separate log collection with the user identifier, match result,
+similarity and verification type. No raw video is stored.
+32
+
+APPENDIX C
+Evaluation Annotation Protocol
+C.1 Manifests
+The evaluation harness reads label manifests that contain paths and labels only; media stays outside
+version 
+control. 
+The 
+schemas 
+are 
+summarised 
+below 
+and 
+defined 
+in 
+full 
+in
+evaluation/annotations/README.md.
+Table C.1: Required manifests
+Manifest
+Columns
+Rules
+gaze_head.csv
+modality, frame_path, label, participant,
+session, split, phase
+Participant-disjoint train/validation/test; 60 gaze / 90 head
+calibration frames
+face_pairs.csv
+image_a, image_b, label, identity_a, identity_b,
+split, quality
+Identity-disjoint; validation for threshold, test for reporting
+phone_boxes.csv image, class, x1, y1, x2, y2, split
+Background rows for negatives; near-duplicates must not
+cross splits
+audio.csv
+audio, transcript, split
+Speaker-disjoint; text required for WER
+C.2 Splits and Leakage
+Splits are by participant or identity, never by frame. The gaze and head set uses 60/20/20
+train/validation/test with no participant in two splits. The face set is identity-disjoint, and the
+evaluation script refuses to run if an identity appears in more than one split. The phone set splits by
+image or session and excludes near-duplicate frames across splits. The audio set splits by speaker.
+C.3 Metrics by Component
+C.4 Commands
+The harness under evaluation/scripts/ runs each evaluation and writes JSON and CSV to
+evaluation/results/. Commands are:
+python evaluation/scripts/simulate_scoring.py
+python evaluation/scripts/simulate_avatar.py
+python evaluation/scripts/eval_gaze_head.py --annotations gaze_head.csv
+python evaluation/scripts/eval_face.py --pairs face_pairs.csv
+python evaluation/scripts/eval_object.py --annotations phone_boxes.csv
+python evaluation/scripts/eval_audio.py --manifest audio.csv
+python evaluation/scripts/eval_system.py --seconds 60 --pid <pid>
+33
+
+APPENDIX D
+Detector-Level Metrics Not Measured
+D.1 Scope and Rationale
+This appendix records the detector-level metrics that were not measured, so that their absence is
+explicit. No accuracy, error rate, ranking or word-error figure is estimated from unlabelled logs.
+Where only descriptive observations exist, they are labelled as such and are not presented as
+performance.
+D.2 Unmeasured Metrics
+Table D.1: Metrics and missing inputs
+Metric
+Component
+Status
+Required input
+Accuracy, macro F1, confusion matrix
+Eye gaze
+Not run
+Frame-level gaze labels
+Accuracy, macro F1, confusion matrix
+Head pose
+Not run
+Frame-level head labels
+Angular MAE and RMSE
+Head pose
+Not run
+Gimbal or marker reference angles
+FAR, FRR, EER, ROC-AUC
+Face verification
+Not run
+Identity-disjoint genuine and impostor pairs
+Precision, recall, F1, mAP@0.5
+Object detection
+Not run
+Bounding boxes and negative frames
+WER, CER
+Speech recognition
+Not run
+Audio recordings with transcripts
+VAD precision and recall
+Audio
+Not run
+Segment-level voice-activity labels
+Three-class audio accuracy
+Audio
+Not applicable
+No classifier exists
+Event false alarms versus cheating
+Scoring
+Not run
+Independent cheating ground truth
+Deterrence effect
+Avatar
+Not run
+Controlled user study
+D.3 Descriptive Observations Only
+The phone log contains thirteen positive detections and no negatives or bounding boxes. Confidence
+has a mean of 0.8569, a median of 0.9097, a minimum of 0.5684 and a maximum of 0.9734. With no
+true negatives, precision, recall, F1 and mAP cannot be computed.
+A separate check confirmed that the detection path is functional: a stock photograph of a phone
+was detected as a cell phone with a confidence of 0.603 at the 0.45 threshold. This is a single
+qualitative check, not a recall measurement.
+The gaze log records unlabelled label changes, many at a heuristic confidence of 100 percent.
+There is no independent frame-level label, so accuracy, precision, recall, F1 and ROC-AUC cannot be
+computed.
+D.4 Data Required to Complete the Evaluation
+When the manifests in Appendix C exist, the scripts compute the metrics in Table D.1 and write them
+to the results directory. Until then, the metrics remain unmeasured, and any value quoted for them
+would be fabricated.
+34

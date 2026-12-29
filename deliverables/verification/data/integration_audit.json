@@ -1,0 +1,580 @@
+{
+  "checks": [
+    {
+      "check": "GET / reachable",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "GET / renders a known page",
+      "pass": true,
+      "detail": "matched=['Student Registration'] len=19178"
+    },
+    {
+      "check": "GET /register reachable",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "GET /register renders a known page",
+      "pass": true,
+      "detail": "matched=['Start Session'] len=19178"
+    },
+    {
+      "check": "GET /status 200 JSON",
+      "pass": true,
+      "detail": "keys=['audio', 'avatar', 'blink_rate', 'gaze_confidence', 'gaze_status', 'head_direction', 'head_movement_count', 'head_status']"
+    },
+    {
+      "check": "GET /perf_metrics 200 JSON",
+      "pass": true,
+      "detail": "keys=['analysis_fps', 'capture_fps', 'components', 'dropped_frames', 'last_frame_latency_ms', 'object_runs', 'processed_frames', 'stage_ema_ms']"
+    },
+    {
+      "check": "GET /object_metrics 200 JSON",
+      "pass": true,
+      "detail": "keys=['last_processed_time', 'most_common_objects', 'recent_detections', 'time_since_last_detection', 'total_objects_detected', 'unique_objects_detected']"
+    },
+    {
+      "check": "GET /audio_metrics 200 JSON",
+      "pass": true,
+      "detail": "keys=['audio_monitoring_active', 'background_noise_level', 'energy_threshold', 'headphones_detected', 'headphones_with_mic', 'last_detection_time', 'last_spoken_text', 'most_common_words']"
+    },
+    {
+      "check": "GET /head_metrics 200 JSON",
+      "pass": true,
+      "detail": "keys=['head_direction', 'head_direction_vector', 'head_movement_count', 'last_movement_time', 'last_status_change_time', 'last_update_time', 'movement_intensity', 'slight_movement_count']"
+    },
+    {
+      "check": "GET /verification_metrics 200 JSON",
+      "pass": true,
+      "detail": "keys=['last_verification_time', 'success_rate', 'successful_verifications', 'verification_count']"
+    },
+    {
+      "check": "GET /reading_metrics 200 JSON",
+      "pass": true,
+      "detail": "keys=['blink_rate', 'continuous_reading_time', 'gaze_confidence', 'last_blink_time', 'on_screen_percentage', 'reading_sessions', 'total_reading_time', 'tracking_start_time']"
+    },
+    {
+      "check": "metric endpoints respond under 250 ms",
+      "pass": true,
+      "detail": "n=7 max=3.5 ms"
+    },
+    {
+      "check": "status payload has all documented groups",
+      "pass": true,
+      "detail": "missing=[]"
+    },
+    {
+      "check": "perf stage 'eye' present",
+      "pass": true,
+      "detail": 0.01866796936556444
+    },
+    {
+      "check": "perf stage 'head' present",
+      "pass": true,
+      "detail": 0.004647511625779614
+    },
+    {
+      "check": "perf stage 'object' present",
+      "pass": true,
+      "detail": 107.43238177959329
+    },
+    {
+      "check": "perf stage 'verify' present",
+      "pass": true,
+      "detail": 51.37902551183291
+    },
+    {
+      "check": "perf stage 'face_mesh' present",
+      "pass": true,
+      "detail": 5.348698039227186
+    },
+    {
+      "check": "analysis_fps reported",
+      "pass": true,
+      "detail": 13.283250732010798
+    },
+    {
+      "check": "registered student available",
+      "pass": true,
+      "detail": [
+        "6b0c7ea07039289d5589df76"
+      ]
+    },
+    {
+      "check": "start_verification starts session",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "dashboard includes 3D avatar",
+      "pass": true,
+      "detail": "len=13524"
+    },
+    {
+      "check": "status responds during session",
+      "pass": true,
+      "detail": "samples=8"
+    },
+    {
+      "check": "gaze status produced",
+      "pass": true,
+      "detail": [
+        "Not initialized",
+        "No Face Detected",
+        "No Face Detected"
+      ]
+    },
+    {
+      "check": "gaze calibration state recorded",
+      "pass": true,
+      "detail": [
+        "No Face Detected",
+        "Not initialized"
+      ]
+    },
+    {
+      "check": "avatar state exposed",
+      "pass": true,
+      "detail": [
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    },
+    {
+      "check": "risk snapshot exposed",
+      "pass": true,
+      "detail": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "check": "tab_switch accepted",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "tab counter increments",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "identity gate withholds score",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "generate_report returns a PDF",
+      "pass": true,
+      "detail": "status=200 bytes=3132 ctype=application/pdf"
+    },
+    {
+      "check": "end_session redirects",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "session ended / audio released",
+      "pass": true,
+      "detail": {
+        "audio_active": false,
+        "avatar_state": "neutral"
+      }
+    }
+  ],
+  "lifecycle": {
+    "samples": [
+      {
+        "t": 0.93,
+        "gaze": "Not initialized",
+        "gaze_confidence": 0.0,
+        "head": "No Face Detected",
+        "score": 0,
+        "pending": true,
+        "avatar_state": "neutral",
+        "avatar_message": "",
+        "objects": 0
+      },
+      {
+        "t": 1.95,
+        "gaze": "No Face Detected",
+        "gaze_confidence": 0.0,
+        "head": "No Face Detected",
+        "score": 0,
+        "pending": true,
+        "avatar_state": "neutral",
+        "avatar_message": "Identity verification is in progress.",
+        "objects": 0
+      },
+      {
+        "t": 2.98,
+        "gaze": "No Face Detected",
+        "gaze_confidence": 0.0,
+        "head": "No Face Detected",
+        "score": 0,
+        "pending": true,
+        "avatar_state": "neutral",
+        "avatar_message": "Identity verification is in progress.",
+        "objects": 0
+      },
+      {
+        "t": 4.01,
+        "gaze": "No Face Detected",
+        "gaze_confidence": 0.0,
+        "head": "No Face Detected",
+        "score": 0,
+        "pending": true,
+        "avatar_state": "neutral",
+        "avatar_message": "Identity verification is in progress.",
+        "objects": 0
+      },
+      {
+        "t": 5.04,
+        "gaze": "No Face Detected",
+        "gaze_confidence": 0.0,
+        "head": "No Face Detected",
+        "score": 0,
+        "pending": true,
+        "avatar_state": "neutral",
+        "avatar_message": "Identity verification is in progress.",
+        "objects": 0
+      },
+      {
+        "t": 6.06,
+        "gaze": "No Face Detected",
+        "gaze_confidence": 0.0,
+        "head": "No Face Detected",
+        "score": 0,
+        "pending": true,
+        "avatar_state": "neutral",
+        "avatar_message": "Identity verification is in progress.",
+        "objects": 0
+      },
+      {
+        "t": 7.08,
+        "gaze": "No Face Detected",
+        "gaze_confidence": 0.0,
+        "head": "No Face Detected",
+        "score": 0,
+        "pending": true,
+        "avatar_state": "neutral",
+        "avatar_message": "Identity verification is in progress.",
+        "objects": 0
+      },
+      {
+        "t": 8.12,
+        "gaze": "No Face Detected",
+        "gaze_confidence": 0.0,
+        "head": "No Face Detected",
+        "score": 0,
+        "pending": true,
+        "avatar_state": "neutral",
+        "avatar_message": "Identity verification is in progress.",
+        "objects": 0
+      }
+    ],
+    "tab_risk": {
+      "category": "Normal",
+      "contributions": [],
+      "group_scores": {
+        "attention": 0,
+        "context": 0,
+        "identity": 0,
+        "objects": 0
+      },
+      "history": [
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796768467.693
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796768468.703
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796768469.765
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796768470.825
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796768471.839
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796768472.855
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796768473.875
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796768474.893
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796768475.269
+        }
+      ],
+      "identity_failed": false,
+      "identity_ok": false,
+      "peak_score": 0,
+      "pending_identity": true,
+      "raw_score": 0,
+      "score": 0,
+      "tab_switch_count": 1,
+      "updated_at": 1796768475.269
+    },
+    "after_end": {
+      "audio_active": false,
+      "avatar_state": "neutral"
+    }
+  },
+  "status_snapshot": {
+    "audio": {
+      "audio_monitoring_active": false,
+      "background_noise_level": 0,
+      "headphones_detected": false,
+      "headphones_with_mic": false,
+      "last_detection_time": null,
+      "last_spoken_text": "",
+      "most_common_words": [],
+      "total_sentences": 0,
+      "total_words_detected": 0
+    },
+    "avatar": {
+      "label": "All good",
+      "message": "",
+      "message_revision": 0,
+      "monitoring": false,
+      "state": "neutral",
+      "tone": "neutral",
+      "updated_at": 1796766901.793
+    },
+    "blink_rate": 0,
+    "gaze_confidence": 0.0,
+    "gaze_status": "No Face Detected",
+    "head_direction": "no_face",
+    "head_movement_count": 0,
+    "head_status": "No Face Detected",
+    "last_blink_time": 1796766798.0077672,
+    "last_movement_time": 1796766798.0077672,
+    "movement_intensity": 100,
+    "object_detection": {
+      "last_object_detection": null,
+      "most_common_objects": [],
+      "object_detection_active": true,
+      "objects_detected": 0,
+      "recent_objects": []
+    },
+    "risk": {
+      "category": "Normal",
+      "contributions": [],
+      "group_scores": {
+        "attention": 0,
+        "context": 0,
+        "identity": 0,
+        "objects": 0
+      },
+      "history": [
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766880.714
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766881.728
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766882.728
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766883.788
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766884.807
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766885.837
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766886.854
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766887.932
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766888.95
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766889.962
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766890.995
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766892.01
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766893.074
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766894.081
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766895.114
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766896.175
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766897.191
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766898.27
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766899.293
+        },
+        {
+          "category": "Normal",
+          "raw": 0,
+          "score": 0,
+          "t": 1796766900.3
+        }
+      ],
+      "identity_failed": true,
+      "identity_ok": false,
+      "peak_score": 0,
+      "pending_identity": false,
+      "raw_score": 0,
+      "score": 0,
+      "tab_switch_count": 0,
+      "updated_at": 1796768466.099
+    },
+    "status_class": "no-face",
+    "straight_time_percentage": 0.0,
+    "verification": {
+      "is_verified": false,
+      "last_verification_time": null,
+      "max_confidence": 0.0,
+      "user_id": null,
+      "verification_checks": 0,
+      "verification_complete": false,
+      "verification_confidence": 0.0,
+      "verification_mode": false,
+      "verification_status": null,
+      "verification_time_remaining": 0
+    }
+  },
+  "perf_snapshot": {
+    "analysis_fps": 13.283250732010798,
+    "capture_fps": 0.0,
+    "components": {
+      "audio_detector": true,
+      "camera": false,
+      "eye_tracker": true,
+      "face_verifier": true,
+      "head_detector": true,
+      "object_detector": true
+    },
+    "dropped_frames": 3137,
+    "last_frame_latency_ms": 38.79427909851074,
+    "object_runs": 160,
+    "processed_frames": 2326,
+    "stage_ema_ms": {
+      "eye": 0.01866796936556444,
+      "face_mesh": 5.348698039227186,
+      "head": 0.004647511625779614,
+      "object": 107.43238177959329,
+      "verify": 51.37902551183291
+    },
+    "verification_runs": 25
+  },
+  "summary": {
+    "total": 33,
+    "passed": 33,
+    "failed": 0
+  }
+}

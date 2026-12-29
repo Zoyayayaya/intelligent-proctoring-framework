@@ -1,0 +1,41 @@
+{
+  "seed": 20261208,
+  "python": "3.10",
+  "camera": {
+    "width": 640,
+    "height": 480,
+    "analysis_fps": 15.0
+  },
+  "gaze_head": {
+    "calibration_gaze_min_frames": 60,
+    "calibration_head_min_frames": 90,
+    "split": "test",
+    "flip": false
+  },
+  "face": {
+    "distance_threshold": 0.5,
+    "threshold_source": "validation",
+    "detection_upsample": 0,
+    "encoding_samples": 1
+  },
+  "object": {
+    "class": "cell phone",
+    "confidence": 0.45,
+    "iou": 0.5,
+    "input_size": 416
+  },
+  "audio": {
+    "engine": "google",
+    "sample_rate": 16000
+  },
+  "system": {
+    "base_url": "http://localhost:5001",
+    "seconds": 60,
+    "interval": 0.5
+  },
+  "notes": [
+    "This file records the intended configuration; it is not itself a result.",
+    "Do not tune any threshold on the test split.",
+    "Record git commit, package versions and hardware in every run record."
+  ]
+}

@@ -1,0 +1,258 @@
+CHAPTER 8
+Testing, Results and Performance Evaluation
+8.1 Evaluation Objectives and Research Questions
+The evaluation is organised around five questions, mapped to their evidence in the questions below.
+RQ1 to RQ4 are answered from executed measurements. RQ5 is not answered, because no labelled
+dataset was collected, and it is carried to Appendix D.
+Separating these questions matters. A correct implementation of a scoring rule is not evidence
+that the rule detects cheating, and a stable frame rate is not evidence of detection accuracy.
+8.2 Datasets, Ground Truth and Annotation Protocol
+No labelled dataset exists in the repository. the planned corpora records the planned corpora and their
+status. The protocol is specified in Appendix C and in evaluation/annotations/README.md; it is
+reported here so that the missing results have a defined path to completion.
+8.3 Experimental Setup and Reproducibility
+All measurements were collected on one machine with no discrete GPU, using the integrated webcam
+at 640 by 480 pixels and a 15 fps analysis target. Table 8.1 records the environment; the same values
+are stored with the raw results so that a run can be repeated.
+Table 8.1: Experimental environment
+Item
+Value
+Processor
+AMD Ryzen 7 7735U, 8 cores / 16 threads
+Memory
+15.3 GB
+Operating system
+Windows 11 Pro, build 10.0.26100
+Python / OpenCV / MediaPipe
+3.10.11 / 4.11.0 / 0.10.9
+NumPy / Matplotlib / psutil
+1.26.4 / 3.10.9 / 7.2.2
+Camera
+640 × 480, analysis target 15 fps
+Repository commit
+62f6e71
+The deterministic scripts depend only on the listed versions and can be regenerated on any machine
+with the same environment. The runtime measurements depend on background load and camera
+behaviour and characterise this machine only. They were taken at the recorded snapshot; the gaze
+neutral-zone refinement described in Section 5.4 is a later change that does not alter the capture or
+analysis architecture.
+8.4 Unit, Regression and Integration Testing
+Three automated layers exist (Table 8.2). The unit suite covers logic that does not require a camera:
+the avatar controller, the gaze helpers and the head-metric helpers. Two deterministic harnesses drive
+the scoring engine and the avatar controller with synthetic input. A syntax check compiles the
+application and evaluation modules.
+Table 8.2: Automated test layers
+Layer
+Scope
+Result
+Unit tests
+Avatar, gaze helpers, head metrics
+44 / 44 pass
+Scoring validation
+Eleven deterministic sequences
+11 / 11 pass
+Avatar validation
+Thirteen state and message scenarios
+13 / 13 pass
+Syntax check
+Application and evaluation modules
+pass
+The unit suite executes in under one second. It does not exercise the detectors, the database or the
+browser, so a passing suite is a regression guard rather than a performance claim.
+23
+
+8.5 Synthetic Classifier Validation
+Before any human-labelled corpus existed, the gaze geometry was tested on synthetic landmarks.
+Twenty-five runs of 300 frames held the iris at its calibrated centre with one-pixel jitter and a 30 by 12
+pixel eye; the classifier produced no false direction label in 7,500 frames. A second sweep displaced
+the iris by 4, 8 and 12 pixels and measured the time to a stable label. Table 8.4 summarises the results.
+Table 8.3: Synthetic gaze classifier validation
+Measure
+Result
+Neutral frames tested
+7,500 (25 runs x 300)
+False direction labels
+0 (0.0 per minute at 13 fps)
+Mean neutral thresholds
+0.30 horizontal, 0.45 vertical
+Look-away detection, 4 / 8 / 12 px
+0.58-0.88 s / 0.46 s / 0.38 s
+Confidence at 1.2x threshold
+55 percent
+Confidence at 4x threshold
+100 percent
+Note. This is classifier validation on controlled landmarks. It includes no face detection, no camera noise and no
+human participants; it is not an accuracy result and does not replace the labelled evaluation in Appendix D.
+The values describe the decision geometry, not human gaze. They are useful because they isolate the
+classifier from the detector: if the geometry produces false labels on a stationary synthetic iris, no
+amount of downstream scoring can repair it. The zero-false-label result supports the neutral-zone
+change described in Section 5.4.
+8.6 Event-Processing and Scoring Validation
+The scoring engine was driven by deterministic timestamped events with no camera involved. After
+each step the engine emitted its raw score, smoothed score and category, and the trace was written to
+CSV. Table 8.4 compares the observed values with those derived from the documented rules.
+Table 8.4: Scoring rule conformance (11 checks)
+Check
+Expected
+Observed
+Result
+Neutral session stays at zero
+0
+0
+pass
+Brief gaze has no duration factor
+0
+0.0
+pass
+Sustained gaze reaches weight
+15
+15.0
+pass
+Attention group cap
+25
+25.0
+pass
+Phone reaches weight
+45
+45.0
+pass
+Mixed attention and phone
+raw > 50
+18.8 + 33.2 = 52
+pass
+Three tab switches
+context ≤ 30, count 3
+30.0, 3
+pass
+Score decays after gaze ends
+later lower
+14 to 9
+pass
+Identity gate withholds score
+pending = 1, identity_ok = 0
+1, 0
+pass
+Identity-failure pulse
+at least one pulse
+10 decaying samples
+pass
+Categories in defined bands
+valid bands
+Normal / Low / Moderate
+pass
+24
+
+Figure 8.1: Raw and smoothed score trace for the controlled sequence
+All eleven checks matched the specification; Figure 8.1 plots the corresponding trace. The checks
+confirm internal consistency only. They do not establish that the weights correspond to real
+misconduct, and the score remains a heuristic index rather than a probability.
+8.7 Avatar Feedback Validation and Latency
+The avatar controller was driven by synthetic risk snapshots at each band boundary and at each
+message condition. Table 8.5 lists the thirteen scenarios and the observed output.
+Table 8.5: Avatar state and message conformance (13 checks)
+Scenario
+Observed
+Result
+Score 19 / 20
+neutral / alert
+pass
+Score 49 / 50
+alert / warning
+pass
+Score 79 / 80
+warning / critical
+pass
+Score 100
+critical
+pass
+Phone present
+“Please put your phone away.”
+pass
+Multiple attention indicators
+combined posture message
+pass
+Duplicate message inside cooldown
+revision unchanged
+pass
+Warning downgrade persistence
+warning, warning, warning, alert, alert
+pass
+Camera off
+muted monitoring, no accusation
+pass
+Identity pending
+muted identity-check message
+pass
+State selection followed the thresholds exactly: 19 remains neutral, 20 becomes alert, 50 becomes
+warning and 80 becomes critical. Message priority placed the phone instruction above attention
+messages, duplicate messages respected the cooldown, and the camera-off and identity-pending states
+suppressed accusatory language. the state timeline shows the state timeline.
+The Three.js renderer sustains 29.9 frames per second against a 30 frame target, with 34 draw
+calls and 40,304 triangles. One end-to-end latency sample was taken by posting three tab-switch
+events and observing the avatar card attribute; the first state change occurred 2206.5 ms after the first
+request. The interval includes the one-second server update and the 1.5 s browser poll, so it measures
+feedback latency rather than render time. A single sample is not a distribution.
+25
+
+8.8 System Performance and Ablation
+Two 60-second runs were recorded through the performance endpoint: idle monitoring with no
+selected student, and an active session with object detection enabled. Table 8.6 summarises both runs
+and per-stage latency reports per-stage latency.
+Table 8.6: Runtime performance over 60 s
+Metric
+Idle
+Active
+Samples
+20
+20
+Capture FPS, mean
+30.02
+29.46
+Analysis FPS, mean
+12.92
+12.68
+CPU, mean (% of one core)
+34.22
+42.81
+Resident memory, mean
+460.20 MB
+571.54 MB
+Dropped frames over run
+997
+998
+Object inference runs
+0
+57
+Figure 8.2: Capture and analysis frame rate during the active session
+The analysis loop is capped at 15 fps but achieved 12.7-12.9 fps because MediaPipe and the gated
+models consume part of the tick budget. Dropped frames are the difference between captured and
+analysed frames; the capture thread deliberately keeps only the newest frame. CPU is process CPU as
+a percentage of one core. Verification runs were zero during the sampled window because verification
+had completed before the first sample, although the verification EMA still recorded 518.56 ms.
+The avatar ablation compared the page requestAnimationFrame rate with the renderer active
+and after disposal: 59.96 and 60.14 fps, a difference of 0.18 fps over three seconds. Within this short
+test the avatar imposed no measurable page-level cost. The remaining planned ablations (shared
+versus separate FaceMesh, analysis cadence, object cadence, motion gate) were not executed and are
+not reported.
+8.9 Threats to Validity
+Hardware and sample size. One machine, one camera and 60-second windows; no confidence
+intervals because runs were not repeated.
+Missing labels. No detector accuracy can be computed without annotated frames, face pairs,
+boxes or transcripts. The synthetic gaze test is not a substitute.
+Heuristic confidence. Gaze percentages, head percentages and object scores are not calibrated
+probabilities.
+26
+
+Self-referential scoring validation. The rules were tested against their own specification, not
+against observed misconduct.
+Unmeasured deterrence. No user study was run.
+Short latency sample. The 2206.5 ms figure is a single observation dominated by polling.
+Effective frame coverage. Analysis ran below the 15 fps cap, so analysed coverage is lower than
+the capture rate suggests.
+8.10 Summary
+The chapter establishes that the scoring and avatar rules behave as specified, that the gaze geometry
+does not fabricate direction labels from a stationary synthetic iris, characterises the runtime envelope,
+reports a single feedback latency sample and documents the rendering cost. It does not establish
+human detector accuracy or deterrence. Appendix D lists every unmeasured metric with the data
+required to produce it.
+27

@@ -1,0 +1,107 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "neutral_session_stays_at_zero",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "brief_gaze_has_no_duration_factor",
+      "expected": 0,
+      "observed": 0.0,
+      "passed": true
+    },
+    {
+      "check": "sustained_gaze_reaches_weight_15",
+      "expected": 15,
+      "observed": 15.0,
+      "passed": true
+    },
+    {
+      "check": "attention_group_caps_at_25",
+      "expected": 25,
+      "observed": 25.0,
+      "passed": true
+    },
+    {
+      "check": "phone_reaches_weight_45",
+      "expected": 45,
+      "observed": 45.0,
+      "passed": true
+    },
+    {
+      "check": "mixed_attention_and_phone_combine",
+      "expected": "both groups contribute; raw > 50",
+      "observed": {
+        "attention": 18.8,
+        "objects": 33.2,
+        "raw": 52
+      },
+      "passed": true
+    },
+    {
+      "check": "three_tab_switches_cap_at_30",
+      "expected": "context <= 30, tab count 3",
+      "observed": {
+        "context": 30.0,
+        "tab_count": 3
+      },
+      "passed": true
+    },
+    {
+      "check": "score_decays_after_gaze_ends",
+      "expected": "later score lower",
+      "observed": [
+        14,
+        9
+      ],
+      "passed": true
+    },
+    {
+      "check": "identity_gate_pending_score_withheld",
+      "expected": "pending=1, identity_ok=0",
+      "observed": {
+        "identity_ok": 0,
+        "pending": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "identity_failure_pulse_created",
+      "expected": "at least one identity_failure pulse",
+      "observed": [
+        "identity_failure=35.0(0)",
+        "identity_failure=34.8(0)",
+        "identity_failure=34.6(0)",
+        "identity_failure=34.4(0)",
+        "identity_failure=34.2(0)",
+        "identity_failure=34.0(0)",
+        "identity_failure=33.8(0)",
+        "identity_failure=33.6(0)",
+        "identity_failure=33.4(0)",
+        "identity_failure=33.2(0)"
+      ],
+      "passed": true
+    },
+    {
+      "check": "categories_are_within_defined_bands",
+      "expected": [
+        "Normal",
+        "Low",
+        "Moderate",
+        "High",
+        "Critical"
+      ],
+      "observed": [
+        "Low",
+        "Moderate",
+        "Normal"
+      ],
+      "passed": true
+    }
+  ],
+  "scenario_count": 13,
+  "status": "run"
+}

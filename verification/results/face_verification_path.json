@@ -1,0 +1,53 @@
+{
+  "photo": "C:\\Users\\hp\\Desktop\\intelligent-proctoring-framework\\passport_photos\\student_071_Portrait2.jpeg",
+  "calls": 4,
+  "verified": true,
+  "calls_to_verify": 4,
+  "seconds_to_verify": 2.66,
+  "max_confidence": 100.0,
+  "criteria": {
+    "live_samples_required": 3,
+    "consecutive_matches_required": 2,
+    "min_confidence_threshold": 0.5,
+    "verification_window_s": 30,
+    "live_encoding_samples": 1
+  },
+  "rows": [
+    {
+      "call": 1,
+      "elapsed_s": 0.71,
+      "is_match": false,
+      "result": "Verifying (1/3 samples)",
+      "confidence": 100.0,
+      "consecutive_matches": 0,
+      "buffer": 1
+    },
+    {
+      "call": 2,
+      "elapsed_s": 1.43,
+      "is_match": false,
+      "result": "Verifying (2/3 samples)",
+      "confidence": 100.0,
+      "consecutive_matches": 0,
+      "buffer": 2
+    },
+    {
+      "call": 3,
+      "elapsed_s": 2.12,
+      "is_match": false,
+      "result": "Verifying (3/3 samples)",
+      "confidence": 100.0,
+      "consecutive_matches": 1,
+      "buffer": 3
+    },
+    {
+      "call": 4,
+      "elapsed_s": 2.66,
+      "is_match": true,
+      "result": "6b0c7ea07039289d5589df76",
+      "confidence": 100.0,
+      "consecutive_matches": 2,
+      "buffer": 4
+    }
+  ]
+}

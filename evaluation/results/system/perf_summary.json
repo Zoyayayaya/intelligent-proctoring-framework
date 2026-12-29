@@ -1,0 +1,15 @@
+{
+  "analysis_fps_mean": 12.9233,
+  "base_url": "http://localhost:5001",
+  "capture_fps_mean": 30.0177,
+  "cpu_percent_mean": 34.215,
+  "dropped_frames_total": 997,
+  "interval": 1.0,
+  "note": "Server-reported metrics; CPU/RSS only when psutil and --pid are supplied.",
+  "object_runs_total": 0,
+  "rss_mb_mean": 460.1984,
+  "samples": 20,
+  "seconds": 60.0,
+  "status": "run",
+  "verification_runs_total": 0
+}

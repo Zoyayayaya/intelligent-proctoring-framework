@@ -1,0 +1,751 @@
+{
+  "pdf": "C:\\Users\\hp\\Desktop\\intelligent-proctoring-framework\\docs\\report\\Intelligent-Proctoring-Technical-Report.pdf",
+  "pairs": 123,
+  "checked": 119,
+  "mismatches": 0,
+  "skipped": 4,
+  "results": [
+    {
+      "heading": "1. Introduction and Problem Definition",
+      "toc": 1,
+      "actual": 1,
+      "ok": true
+    },
+    {
+      "heading": "1.1 Background and Motivation",
+      "toc": 1,
+      "actual": 1,
+      "ok": true
+    },
+    {
+      "heading": "1.2 The Online Examination Integrity Problem",
+      "toc": 1,
+      "actual": 1,
+      "ok": true
+    },
+    {
+      "heading": "1.3 Limitations of Manual and Existing Remote Proctoring",
+      "toc": 1,
+      "actual": 1,
+      "ok": true
+    },
+    {
+      "heading": "1.4 Problem Statement",
+      "toc": 1,
+      "actual": 1,
+      "ok": true
+    },
+    {
+      "heading": "1.5 Aim and Objectives",
+      "toc": 1,
+      "actual": 1,
+      "ok": true
+    },
+    {
+      "heading": "1.6 Scope and Boundaries",
+      "toc": 2,
+      "actual": 2,
+      "ok": true
+    },
+    {
+      "heading": "1.7 Summary of Contributions",
+      "toc": 2,
+      "actual": 2,
+      "ok": true
+    },
+    {
+      "heading": "1.8 Organisation of the Report",
+      "toc": 2,
+      "actual": 2,
+      "ok": true
+    },
+    {
+      "heading": "2. Literature Review and Research Gap",
+      "toc": 3,
+      "actual": 3,
+      "ok": true
+    },
+    {
+      "heading": "2.1 Review Method and Source Selection",
+      "toc": 3,
+      "actual": 3,
+      "ok": true
+    },
+    {
+      "heading": "2.2 Identity Verification in Remote Examinations",
+      "toc": 3,
+      "actual": 3,
+      "ok": true
+    },
+    {
+      "heading": "2.3 Gaze and Head-Pose Monitoring",
+      "toc": 3,
+      "actual": 3,
+      "ok": true
+    },
+    {
+      "heading": "2.4 Object and Environment Monitoring",
+      "toc": 3,
+      "actual": 3,
+      "ok": true
+    },
+    {
+      "heading": "2.5 Audio and Speech Analysis",
+      "toc": 4,
+      "actual": 4,
+      "ok": true
+    },
+    {
+      "heading": "2.6 Temporal Aggregation and Risk Scoring",
+      "toc": 4,
+      "actual": 4,
+      "ok": true
+    },
+    {
+      "heading": "2.7 Affective Agents and Avatar-Based Feedback",
+      "toc": 4,
+      "actual": 4,
+      "ok": true
+    },
+    {
+      "heading": "2.8 Comparative Analysis",
+      "toc": 4,
+      "actual": 4,
+      "ok": true
+    },
+    {
+      "heading": "2.9 Research Gap",
+      "toc": 5,
+      "actual": 5,
+      "ok": true
+    },
+    {
+      "heading": "2.10 Summary",
+      "toc": 5,
+      "actual": 5,
+      "ok": true
+    },
+    {
+      "heading": "3. System Requirements and Analysis",
+      "toc": 6,
+      "actual": 6,
+      "ok": true
+    },
+    {
+      "heading": "3.1 Stakeholders and Primary Use Cases",
+      "toc": 6,
+      "actual": 6,
+      "ok": true
+    },
+    {
+      "heading": "3.2 Functional Requirements",
+      "toc": 6,
+      "actual": 6,
+      "ok": true
+    },
+    {
+      "heading": "3.3 Non-Functional Requirements",
+      "toc": 6,
+      "actual": 6,
+      "ok": true
+    },
+    {
+      "heading": "3.4 Hardware, Software and Network Constraints",
+      "toc": 6,
+      "actual": 6,
+      "ok": true
+    },
+    {
+      "heading": "3.5 Feasibility Analysis",
+      "toc": 6,
+      "actual": 6,
+      "ok": true
+    },
+    {
+      "heading": "3.6 Assumptions, Dependencies and Risks",
+      "toc": 7,
+      "actual": 7,
+      "ok": true
+    },
+    {
+      "heading": "3.7 Requirements Traceability",
+      "toc": 7,
+      "actual": 7,
+      "ok": true
+    },
+    {
+      "heading": "3.8 Summary",
+      "toc": 7,
+      "actual": 7,
+      "ok": true
+    },
+    {
+      "heading": "4. Proposed System and Architecture",
+      "toc": 8,
+      "actual": 8,
+      "ok": true
+    },
+    {
+      "heading": "4.1 Design Goals and Architectural Principles",
+      "toc": 8,
+      "actual": 8,
+      "ok": true
+    },
+    {
+      "heading": "4.2 High-Level System Architecture",
+      "toc": 8,
+      "actual": 8,
+      "ok": true
+    },
+    {
+      "heading": "4.3 Process, Threading and Concurrency Model",
+      "toc": 8,
+      "actual": 8,
+      "ok": true
+    },
+    {
+      "heading": "4.4 End-to-End Data Flow",
+      "toc": 9,
+      "actual": 9,
+      "ok": true
+    },
+    {
+      "heading": "4.5 Session State Model",
+      "toc": 9,
+      "actual": 9,
+      "ok": true
+    },
+    {
+      "heading": "4.6 Module Decomposition",
+      "toc": 10,
+      "actual": 10,
+      "ok": true
+    },
+    {
+      "heading": "4.7 Deployment Architecture",
+      "toc": 10,
+      "actual": 10,
+      "ok": true
+    },
+    {
+      "heading": "4.8 Privacy, Security and Data-Retention Design",
+      "toc": 10,
+      "actual": 10,
+      "ok": true
+    },
+    {
+      "heading": "4.9 Architectural Trade-offs",
+      "toc": 10,
+      "actual": 10,
+      "ok": true
+    },
+    {
+      "heading": "4.10 Summary",
+      "toc": 10,
+      "actual": 10,
+      "ok": true
+    },
+    {
+      "heading": "5. Methodology and Technical Implementation",
+      "toc": 11,
+      "actual": 11,
+      "ok": true
+    },
+    {
+      "heading": "5.1 Development and Integration Methodology",
+      "toc": 11,
+      "actual": 11,
+      "ok": true
+    },
+    {
+      "heading": "5.2 Camera Capture and Frame Management",
+      "toc": 11,
+      "actual": 11,
+      "ok": true
+    },
+    {
+      "heading": "5.3 Face Detection and Verification",
+      "toc": 11,
+      "actual": 11,
+      "ok": true
+    },
+    {
+      "heading": "5.4 Eye-Gaze Estimation",
+      "toc": 11,
+      "actual": 11,
+      "ok": true
+    },
+    {
+      "heading": "5.5 Head-Pose Estimation",
+      "toc": 13,
+      "actual": 13,
+      "ok": true
+    },
+    {
+      "heading": "5.6 Phone and Object Detection",
+      "toc": 13,
+      "actual": 13,
+      "ok": true
+    },
+    {
+      "heading": "5.7 Audio Monitoring and Speech Recognition",
+      "toc": 13,
+      "actual": 13,
+      "ok": true
+    },
+    {
+      "heading": "5.8 Calibration Procedure",
+      "toc": 14,
+      "actual": 14,
+      "ok": true
+    },
+    {
+      "heading": "5.9 Event Snapshot Construction",
+      "toc": 14,
+      "actual": 14,
+      "ok": true
+    },
+    {
+      "heading": "5.10 Session Lifecycle and API Layer",
+      "toc": 14,
+      "actual": 14,
+      "ok": true
+    },
+    {
+      "heading": "5.11 Dashboard Polling and Rendering",
+      "toc": 14,
+      "actual": 14,
+      "ok": true
+    },
+    {
+      "heading": "5.12 Configuration and Runtime Tuning",
+      "toc": 14,
+      "actual": 14,
+      "ok": true
+    },
+    {
+      "heading": "5.13 Summary",
+      "toc": 14,
+      "actual": 14,
+      "ok": true
+    },
+    {
+      "heading": "6. Cheating-Risk Scoring and Avatar Feedback Mechanism",
+      "toc": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "heading": "6.1 Rationale for Event-Based Scoring",
+      "toc": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "heading": "6.2 Event Model and Episode Lifecycle",
+      "toc": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "heading": "6.3 Continuous-Event Accumulation and Duration Weighting",
+      "toc": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "heading": "6.4 Pulse Events and Repeated-Event Penalties",
+      "toc": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "heading": "6.5 Temporal Decay",
+      "toc": 15,
+      "actual": 15,
+      "ok": true
+    },
+    {
+      "heading": "6.6 Group Caps and Raw-Score Normalisation",
+      "toc": 16,
+      "actual": 16,
+      "ok": true
+    },
+    {
+      "heading": "6.7 EMA Smoothing and Risk Categories",
+      "toc": 16,
+      "actual": 16,
+      "ok": true
+    },
+    {
+      "heading": "6.8 Identity Gate and Pending / Failed States",
+      "toc": 16,
+      "actual": 16,
+      "ok": true
+    },
+    {
+      "heading": "6.9 Worked Scoring Example",
+      "toc": 16,
+      "actual": 16,
+      "ok": true
+    },
+    {
+      "heading": "6.10 Avatar State Machine",
+      "toc": 16,
+      "actual": 16,
+      "ok": true
+    },
+    {
+      "heading": "6.11 Message Selection and Priority",
+      "toc": 17,
+      "actual": 17,
+      "ok": true
+    },
+    {
+      "heading": "6.12 Hysteresis, Cooldowns and Recovery",
+      "toc": 17,
+      "actual": 17,
+      "ok": true
+    },
+    {
+      "heading": "6.13 Three-Dimensional Expression Mapping",
+      "toc": 17,
+      "actual": 17,
+      "ok": true
+    },
+    {
+      "heading": "6.14 Complete Avatar Response Inventory",
+      "toc": 18,
+      "actual": 18,
+      "ok": true
+    },
+    {
+      "heading": "6.15 Why the Avatar Is Presentation-Only",
+      "toc": 19,
+      "actual": 19,
+      "ok": true
+    },
+    {
+      "heading": "6.16 Summary",
+      "toc": 19,
+      "actual": 19,
+      "ok": true
+    },
+    {
+      "heading": "7. User Interface and System Workflow",
+      "toc": 20,
+      "actual": 20,
+      "ok": true
+    },
+    {
+      "heading": "7.1 Registration and Student Selection",
+      "toc": 20,
+      "actual": 20,
+      "ok": true
+    },
+    {
+      "heading": "7.2 Face-Verification Workflow",
+      "toc": 20,
+      "actual": 20,
+      "ok": true
+    },
+    {
+      "heading": "7.3 Live Monitoring Dashboard",
+      "toc": 20,
+      "actual": 20,
+      "ok": true
+    },
+    {
+      "heading": "7.4 Detection Tab Navigation and Results Panel",
+      "toc": 21,
+      "actual": 21,
+      "ok": true
+    },
+    {
+      "heading": "7.5 Risk and Avatar Presentation",
+      "toc": 21,
+      "actual": 21,
+      "ok": true
+    },
+    {
+      "heading": "7.6 Session Controls, Tab Guard and Termination",
+      "toc": 21,
+      "actual": 21,
+      "ok": true
+    },
+    {
+      "heading": "7.7 Recording and PDF Reporting",
+      "toc": 21,
+      "actual": 21,
+      "ok": true
+    },
+    {
+      "heading": "7.8 Empty, Pending and Error States",
+      "toc": 21,
+      "actual": 21,
+      "ok": true
+    },
+    {
+      "heading": "7.9 Responsiveness and Accessibility",
+      "toc": 21,
+      "actual": 21,
+      "ok": true
+    },
+    {
+      "heading": "7.10 Summary",
+      "toc": 21,
+      "actual": 21,
+      "ok": true
+    },
+    {
+      "heading": "8. Testing, Results and Performance Evaluation",
+      "toc": 22,
+      "actual": 22,
+      "ok": true
+    },
+    {
+      "heading": "8.1 Evaluation Objectives and Research Questions",
+      "toc": 22,
+      "actual": 22,
+      "ok": true
+    },
+    {
+      "heading": "8.2 Datasets, Ground Truth and Annotation Protocol",
+      "toc": 22,
+      "actual": 22,
+      "ok": true
+    },
+    {
+      "heading": "8.3 Experimental Setup and Reproducibility",
+      "toc": 22,
+      "actual": 22,
+      "ok": true
+    },
+    {
+      "heading": "8.4 Unit, Regression and Integration Testing",
+      "toc": 22,
+      "actual": 22,
+      "ok": true
+    },
+    {
+      "heading": "8.5 Synthetic Classifier Validation",
+      "toc": 23,
+      "actual": 23,
+      "ok": true
+    },
+    {
+      "heading": "8.6 Event-Processing and Scoring Validation",
+      "toc": 23,
+      "actual": 23,
+      "ok": true
+    },
+    {
+      "heading": "8.7 Avatar Feedback Validation and Latency",
+      "toc": 24,
+      "actual": 24,
+      "ok": true
+    },
+    {
+      "heading": "8.8 System Performance and Ablation",
+      "toc": 25,
+      "actual": 25,
+      "ok": true
+    },
+    {
+      "heading": "8.9 Threats to Validity",
+      "toc": 25,
+      "actual": 25,
+      "ok": true
+    },
+    {
+      "heading": "8.10 Summary",
+      "toc": 26,
+      "actual": 26,
+      "ok": true
+    },
+    {
+      "heading": "9. Discussion, Limitations and Future Scope",
+      "toc": 27,
+      "actual": 27,
+      "ok": true
+    },
+    {
+      "heading": "9.1 Interpretation of Findings",
+      "toc": 27,
+      "actual": 27,
+      "ok": true
+    },
+    {
+      "heading": "9.2 Technical Strengths",
+      "toc": 27,
+      "actual": 27,
+      "ok": true
+    },
+    {
+      "heading": "9.3 Limitations of the Current Implementation",
+      "toc": 27,
+      "actual": 27,
+      "ok": true
+    },
+    {
+      "heading": "9.4 Ethical, Legal and Privacy Considerations",
+      "toc": 27,
+      "actual": 27,
+      "ok": true
+    },
+    {
+      "heading": "9.5 Comparison with Reviewed Systems",
+      "toc": 28,
+      "actual": 28,
+      "ok": true
+    },
+    {
+      "heading": "9.6 Future Scope",
+      "toc": 28,
+      "actual": 28,
+      "ok": true
+    },
+    {
+      "heading": "9.7 Summary",
+      "toc": 28,
+      "actual": 28,
+      "ok": true
+    },
+    {
+      "heading": "10. Conclusion",
+      "toc": 29,
+      "actual": 29,
+      "ok": true
+    },
+    {
+      "heading": "10.1 Summary of the Work",
+      "toc": 29,
+      "actual": 29,
+      "ok": true
+    },
+    {
+      "heading": "10.2 Objectives Revisited",
+      "toc": 29,
+      "actual": 29,
+      "ok": true
+    },
+    {
+      "heading": "10.3 Principal Contributions",
+      "toc": 29,
+      "actual": 29,
+      "ok": true
+    },
+    {
+      "heading": "10.4 Concluding Remarks",
+      "toc": 29,
+      "actual": 29,
+      "ok": true
+    },
+    {
+      "heading": "References",
+      "toc": 30,
+      "actual": 30,
+      "ok": true
+    },
+    {
+      "heading": "Appendix A. Configuration Reference",
+      "toc": 31,
+      "actual": null,
+      "ok": null,
+      "note": "not located unambiguously"
+    },
+    {
+      "heading": "A.1 Environment Variables",
+      "toc": 31,
+      "actual": 31,
+      "ok": true
+    },
+    {
+      "heading": "A.2 Model and Data Files",
+      "toc": 31,
+      "actual": 31,
+      "ok": true
+    },
+    {
+      "heading": "Appendix B. API and Data Schema",
+      "toc": 32,
+      "actual": null,
+      "ok": null,
+      "note": "not located unambiguously"
+    },
+    {
+      "heading": "B.1 Status Payload",
+      "toc": 32,
+      "actual": 32,
+      "ok": true
+    },
+    {
+      "heading": "B.2 Stored Records",
+      "toc": 32,
+      "actual": 32,
+      "ok": true
+    },
+    {
+      "heading": "Appendix C. Evaluation Annotation Protocol",
+      "toc": 33,
+      "actual": null,
+      "ok": null,
+      "note": "not located unambiguously"
+    },
+    {
+      "heading": "C.1 Manifests",
+      "toc": 33,
+      "actual": 33,
+      "ok": true
+    },
+    {
+      "heading": "C.2 Splits and Leakage",
+      "toc": 33,
+      "actual": 33,
+      "ok": true
+    },
+    {
+      "heading": "C.3 Metrics by Component",
+      "toc": 33,
+      "actual": 33,
+      "ok": true
+    },
+    {
+      "heading": "C.4 Commands",
+      "toc": 33,
+      "actual": 33,
+      "ok": true
+    },
+    {
+      "heading": "Appendix D. Detector-Level Metrics Not Measured",
+      "toc": 34,
+      "actual": null,
+      "ok": null,
+      "note": "not located unambiguously"
+    },
+    {
+      "heading": "D.1 Scope and Rationale",
+      "toc": 34,
+      "actual": 34,
+      "ok": true
+    },
+    {
+      "heading": "D.2 Unmeasured Metrics",
+      "toc": 34,
+      "actual": 34,
+      "ok": true
+    },
+    {
+      "heading": "D.3 Descriptive Observations Only",
+      "toc": 34,
+      "actual": 34,
+      "ok": true
+    },
+    {
+      "heading": "D.4 Data Required to Complete the Evaluation",
+      "toc": 34,
+      "actual": 34,
+      "ok": true
+    }
+  ]
+}

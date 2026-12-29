@@ -41,5 +41,14 @@ Thumbs.db
 
 # Accidental local notes/files
 HANDOFF.md
+HANDOFF_TAB2.md
 !docs/handoff.md
 query
+
+# Raw evaluation media (only README/manifests/metrics belong in Git)
+evaluation/datasets/*
+!evaluation/datasets/README.md
+
+# Runtime detection output and Office lock files
+object_detections.csv
+~$*

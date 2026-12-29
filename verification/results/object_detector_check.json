@@ -1,0 +1,79 @@
+{
+  "images": 3,
+  "images_found": 3,
+  "images_with_cell_phone": 2,
+  "latency_ms": {
+    "n": 30,
+    "mean": 99.1,
+    "median": 98.7,
+    "p95": 111.0,
+    "min": 80.3,
+    "max": 112.5
+  },
+  "config": {
+    "input_size": 416,
+    "confidence_threshold": 0.45,
+    "allowed_classes": []
+  },
+  "note": "Functional/latency check on still images only. No negatives and no bounding boxes were available, so precision, recall, F1 and mAP are not computed.",
+  "results": [
+    {
+      "image": "phone1.jpg",
+      "status": "ok",
+      "detections": [
+        {
+          "object": "cell phone",
+          "confidence": 0.5657374262809753,
+          "box": [
+            75,
+            24,
+            402,
+            374
+          ],
+          "timestamp": 1796766173.460421
+        }
+      ],
+      "classes": [
+        "cell phone"
+      ],
+      "cell_phone_found": true,
+      "max_confidence": 0.566,
+      "latency_ms_mean": 100.3,
+      "latency_ms_p95": 111.2
+    },
+    {
+      "image": "phone2.jpg",
+      "status": "ok",
+      "detections": [],
+      "classes": [],
+      "cell_phone_found": false,
+      "max_confidence": 0,
+      "latency_ms_mean": 95.9,
+      "latency_ms_p95": 111.0
+    },
+    {
+      "image": "phone_test.jpg",
+      "status": "ok",
+      "detections": [
+        {
+          "object": "cell phone",
+          "confidence": 0.5654282569885254,
+          "box": [
+            74,
+            24,
+            401,
+            373
+          ],
+          "timestamp": 1796766175.859177
+        }
+      ],
+      "classes": [
+        "cell phone"
+      ],
+      "cell_phone_found": true,
+      "max_confidence": 0.565,
+      "latency_ms_mean": 101.0,
+      "latency_ms_p95": 108.2
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "status": "run",
+  "measured_at": "2026-12-08",
+  "method": "In-app browser: window.__dashboardAvatar.getStats(); requestAnimationFrame sampling for 3 s with avatar; dispose avatar; sample 3 s again.",
+  "avatar_stats": {
+    "expression": "concerned",
+    "fps": 29.9,
+    "target_fps": 30,
+    "frames": 223,
+    "draw_calls": 34,
+    "triangles": 40304,
+    "materials": 15,
+    "geometries": 26,
+    "canvas": {
+      "width": 184,
+      "height": 133
+    }
+  },
+  "page_raf_fps_with_avatar": 59.964,
+  "page_raf_fps_after_dispose": 60.143,
+  "difference_fps": 0.179,
+  "note": "These are rendering measurements only. No avatar response-latency or deterrence claim is made."
+}
